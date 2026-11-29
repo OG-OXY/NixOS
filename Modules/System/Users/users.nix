@@ -26,6 +26,7 @@
           "vboxusers"
           "wireshark"
           "tcpdump"
+          "ydotool"
         ];
       };
     };
