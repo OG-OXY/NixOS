@@ -29,31 +29,18 @@
             (t g) S-8 30 all-released ()
             (e d) S-7 30 all-released ()
             (w s) S-6 30 all-released ())
-
+             
           (deflayer base
             @num u i o j k l m , . f g r t e d s w x c v)
 
           (deflayer numpad
             _    7 8 9 4 5 6 1 2    3   _ _ _ _ _ _ _ _ _ _ _)
         '';
-        # config = ''
-        #   (defsrc
-        #     rctl u i o j k l m , . f g r t)
-
-        #   (defalias
-        #     num (layer-toggle numpad))
-
-        #   (defchordsv2
-        #     (f g) S-4 30 all-released ()
-        #     (r t) S-5 30 all-released ())
-
-        #   (deflayer base
-        #     @num u i o j k l m , . f g r t)
-
-        #   (deflayer numpad
-        #     _    7 8 9 4 5 6 1 2    3   _ _ _ _)
-        # '';
       };
     };    
   };
 }
+# (z x)  
+# (a w)
+# (e f)
+# (r g) 30 all-released ())
