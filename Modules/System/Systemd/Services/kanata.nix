@@ -18,18 +18,23 @@
 
           (defchordsv2
             (f g) = 30 all-released ()
-            (r t) - 30 all-released ()
-            (e r) S-9 30 all-released ()
             (d f) S-[ 30 all-released ()
-            (w e) [ 30 all-released ()
-            (s d) S-, 30 all-released ()
-            (x c) S-. 30 all-released ()
+            (s d) [ 30 all-released ()
+            (a s) S-9 30 all-released ()
+            (e r) - 30 all-released ()
+            (r t) S-4 30 all-released ()
+            (w e) S-5 30 all-released ()
+            (q w) S-7 30 all-released ()
             (c v) S-\ 30 all-released ()
-            (v g) \ 30 all-released ()
-            (t g) S-8 30 all-released ()
-            (e d) S-7 30 all-released ()
-            (w s) S-6 30 all-released ())
-             
+            (x c) \ 30 all-released ()
+            (z x) S-8 30 all-released ()
+            (v b) S-6 30 all-released ()
+            (r g) S-5 30 all-released ()
+            (f t) S-4 30 all-released ()
+            (e f) S-3 30 all-released ()
+            (s e) S-7 30 all-released ()
+            (w d) S-6 30 all-released ())
+
           (deflayer base
             @num u i o j k l m , . f g r t e d s w x c v)
 
@@ -44,3 +49,34 @@
 # (a w)
 # (e f)
 # (r g) 30 all-released ())
+# config = ''
+#   (defsrc
+#     rctl u i o j k l m , . f g r t e d s w x c v)
+
+#   (defalias
+#     num (layer-toggle numpad))
+
+#   (defchordsv2
+#     (f g) = 30 all-released ()
+#     (r g) S-5 30 all-released ()
+#     (r t) - 30 all-released ()
+#     (f t) S-4 30 all-released ()
+#     (e r) S-9 30 all-released ()
+#     (e f) S-3 30 all-released ()
+#     (d f) S-[ 30 all-released ()
+#     (d r)  30 all-released ()
+#     (s d) [ 30 all-released ()
+#     (w e) S-, 30 all-released ()
+#     (x c) S-. 3 all-released ()
+#     (c v) S-\ 30 all-released ()
+#     (v g) \ 30 all-released ()
+#     (a w) S-8 30 all-released ()
+#     (s e) S-7 30 all-released ()
+#     (w d) S-6 30 all-released ())
+     
+  #   (deflayer base
+#     @num u i o j k l m , . f g r t e d s w x c v)
+
+#   (deflayer numpad
+#     _    7 8 9 4 5 6 1 2    3   _ _ _ _ _ _ _ _ _ _ _)
+# '';
