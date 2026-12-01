@@ -90,6 +90,7 @@
         cdb = "cd ~/.local/bin";
         cdst = "cd ~/.local/state";
         cdsx = "cd ~/.local/share/steel";
+        j = "jjui";
         jd = "jj d";
         jdp = "jj d -r @-";
         jl = "jj l";
