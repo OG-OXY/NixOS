@@ -46,6 +46,10 @@
       remotePlay.openFirewall = true;
       dedicatedServer.openFirewall = true;
       localNetworkGameTransfers.openFirewall = true;
+      protontricks.enable = true;
+      extraCompatPackages = [
+        pkgs.proton-ge-bin
+      ];
       gamescopeSession = {
         enable = true;
         args = [
@@ -78,9 +82,6 @@
         steamArgs = [
         ];
       };
-      extraCompatPackages = [
-        pkgs.proton-ge-bin
-      ];
     };
     obs-studio = {
       enable = true;

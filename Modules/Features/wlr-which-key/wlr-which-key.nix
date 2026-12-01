@@ -37,7 +37,7 @@
           {
             key = "h";
             desc = "Herdr";
-            cmd = "uwsm app -- ghostty -e herdr";
+            cmd = "uwsm app -- herdr";
           }
           {
             key = "g";
