@@ -83,7 +83,7 @@
   :config
   (setq projectile-known-projects-file "~/.cache/emacs/projectile/projectile.eld"
         projectile-cache-file "~/.cache/emacs/projectile/projectile.cache"))
-; 
+                                        ;
 ;; --- 2. Completion (Vertico / Corfu / Orderless) ---
 (use-package vertico
   :demand t
@@ -112,7 +112,7 @@
   :demand t
   :config
   (setq org-directory "~/Documents/ORG/"
-	    org-journal-dir (expand-file-name "journal" org-directory)
+	org-journal-dir (expand-file-name "journal" org-directory)
         org-agenda-files (list org-directory)
         org-src-fontify-natively t
         org-src-tab-acts-natively t
@@ -129,32 +129,25 @@
         image-converter 'chafa
         browse-url-browser-function 'browse-url-xdg-open))
 
-(use-package org-superstar
-  :demand t
-  :after org
-  :hook (org-mode . org-superstar-mode)
-  :config
-  (setq org-superstar-headline-bullets-list '("◉" "○" "" "" "󰫢")
-        org-superstar-special-item-bullet-alist '((?- . "✸") (?+ . "➤"))
-        org-superstar-prettify-item-bullets t))
-
 (use-package org-modern
   :demand t
-  :after org-superstar
+  :after org
   :hook (org-mode . org-modern-mode)
   :config
-  (setq org-modern-star nil))
-
-; (use-package org-modern
-;   (setq org-modern-table t
-;         org-modern-block t
-;         org-modern-todo t
-;         org-modern-tag t
-; 		org-modern-star 'replace
-;         org-modern-replace-stars "◉○◉○◉○"
-;         org-modern-list '((?- . "")
-;                           (?+ . "➤")
-;                           (?* . "✸"))))
+  (setq org-modern-table t
+        org-modern-block t
+        org-modern-todo t
+        org-modern-tag t
+        org-modern-star 'fold
+        org-modern-fold-stars '(("◉" . "○") ;;●○
+                                ("◉" . "○") ;;◆◇
+                                ("◉" . "○") ;;■□
+                                ("◉" . "○") ;;▸▾
+                                ("◉" . "○")
+                                ("◉" . "○"))
+        org-modern-list '((?- . "•") ;; 
+                          (?+ . "➤")
+                          (?* . "✸"))))
 
 (use-package org-appear
   :demand t
@@ -172,7 +165,8 @@
   (setq org-roam-v2-ack t
         org-roam-database-connector 'sqlite3)
   :custom
-  (org-roam-directory (file-truename (expand-file-name "roam" org-directory)))
+  (setq org-roam-directory "~/Documents/ORG/"
+        org-roam-dailies-directory "daily/")
   :bind (("C-c n l" . org-roam-buffer-toggle)
          ("C-c n f" . org-roam-node-find)
          ("C-c n i" . org-roam-node-insert))
@@ -181,7 +175,6 @@
     (make-directory org-roam-directory t))
   (unless (file-exists-p (file-name-directory org-roam-db-location))
     (make-directory (file-name-directory org-roam-db-location) t))
-  ;; Start autosync
   (org-roam-setup)
   (org-roam-db-autosync-mode 1))  
 
@@ -222,3 +215,5 @@
 
 (unless (display-graphic-p)
   (setq tooltip-use-echo-area t))
+
+;;(org-roam-directory (file-truename (expand-file-name "roam" org-directory)))
