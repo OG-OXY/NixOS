@@ -229,6 +229,8 @@
       py3.huggingface-hub
       pkgs.monero-cli
       hunspell
+      pkgs.gamma-launcher
+      pkgs.umu-launcher
     
       # ============================================================================
       # DISABLED PACKAGES (ORGANIZED BY SUBCATEGORY)
