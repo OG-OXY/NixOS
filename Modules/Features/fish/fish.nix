@@ -134,6 +134,7 @@
         ts = "doas tailscale up";
         btc = "doas bluetoothctl connect 21:35:F7:94:2E:26";
         keychron = "nix run nixpkgs#chromium";
+        gamma-mo2 = "cd '/home/ty/Games/GAMMA'; and env WINEPREFIX='/home/ty/.local/share/Steam/steamapps/compatdata/2971831619/pfx' umu-run '/home/ty/Games/GAMMA/ModOrganizer.exe'";
         steamrun = "gamescope --backend wayland -W 1920 -H 1080 -r 240 -f -e -- steam -gamepadui";
       };
 
