@@ -61,7 +61,7 @@
           "-f"
           "-e"
           "--force-grab-cursor"
-          "--mangoapp"
+          # "--mangoapp"
           #"-fs" # Enable True Fullscreen
           #"--rt" # Real-time process scheduling for lower latency
           #"--prefer-vk-device" "10de:1b81" # For Specifying DXVK Device By PCI
