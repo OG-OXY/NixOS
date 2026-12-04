@@ -10,13 +10,22 @@
       Kde = pkgs.kdePackages;
       # py3 = pkgs.python313Packages;
       Gst = pkgs.gst_all_1;
-      hunspell = pkgs.hunspell.withDicts (dicts: [
+      Heroic = pkgs.heroic.override {
+        extraPkgs = pkgs: [
+          pkgs.gamemode
+          pkgs.gamescope
+        ];
+      };
+      Bottles = pkgs.bottles.override {
+        removeWarningPopup = true;
+      };
+      Hunspell = pkgs.hunspell.withDicts (dicts: [
         dicts.en_US-large
       ]);
       Gsr = pkgs.gpu-screen-recorder.overrideAttrs (oldAttrs: {
         buildInputs = [ pkgs.ffmpeg_6 ] ++ (builtins.filter (p: pkgs.lib.getName p != "ffmpeg") (oldAttrs.buildInputs or []));
       });
-      llama = pkgs.llama-cpp-cuda.overrideAttrs (oldAttrs: {
+      Llama = pkgs.llama-cpp-cuda.overrideAttrs (oldAttrs: {
         cmakeFlags = (oldAttrs.cmakeFlags or []) ++ [
           "-DGGML_CUDA=ON"
           "-DGGML_NATIVE=ON"
@@ -93,11 +102,12 @@
       # ============================================================================
       # 5. GAMING, PROTON & WINE ENVIRONMENT
       # ============================================================================
+      Heroic
+      Bottles
       pkgs.lutris
       pkgs.umu-launcher
       pkgs.winetricks
       pkgs.wineWow64Packages.staging
-      pkgs.proton-ge-bin
       pkgs.protontricks
       pkgs.protonplus
       pkgs.mangohud
@@ -192,12 +202,12 @@
       pkgs.rubyPackages.launchy
       pkgs.rubyPackages.addressable
       pkgs.rubyPackages.ruby2_keywords
-      llama
+      Llama
     
       # ============================================================================
       # 9. CLI NAVIGATION, MANIPULATION & HELPER UTILITIES
       # ============================================================================
-      hunspell
+      Hunspell
       pkgs.binutils
       pkgs.pciutils
       pkgs.usbutils

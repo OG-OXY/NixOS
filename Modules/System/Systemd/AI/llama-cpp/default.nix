@@ -18,7 +18,6 @@
         host = "0.0.0.0";
         port = 8080;
         jinja = true;
-        # chat-template = "chatml";
         ctx-size = 16384;
         temp = 0.6;
         repeat-penalty = 1.00;
