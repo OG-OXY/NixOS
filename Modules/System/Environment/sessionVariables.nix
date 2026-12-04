@@ -38,6 +38,10 @@
         PROTON_ENABLE_NVAPI = "1";
         STEAM_EXTRA_COMPAT_TOOLS_PATHS = "$HOME/.steam/root/compatibilitytools.d";
 
+        # Crash Adjustments (Cyberpunk 2077)
+        MANGOHUD = "0";
+        PULSE_LATENCY_MSEC = "60";
+
         # SSH & AI
         SSH_AUTH_SOCK = "/home/ty/.bitwarden-ssh-agent.sock";
         OPENAI_HOST= "http://127.0.0.1:8012";
