@@ -96,10 +96,10 @@
         "video=DP-6:1920x1080@240"
         "video=DP-7:1920x1080@240"
         "video=DP-8:1920x1080@240"
-        "video=HDMI-A-1:2560x1440@60"
-        "video=HDMI-A-2:2560x1440@60"
-        "video=HDMI-B-1:2560x1440@60"
-        "video=HDMI-B-2:2560x1440@60"
+        "video=HDMI-A-1:2560x1440@59.951"
+        "video=HDMI-A-2:2560x1440@59.951"
+        "video=HDMI-B-1:2560x1440@59.951"
+        "video=HDMI-B-2:2560x1440@59.951"
       ];
       kernel.sysctl = {
         "kernel.sysrq" = true;
