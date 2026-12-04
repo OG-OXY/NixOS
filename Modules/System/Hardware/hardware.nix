@@ -88,8 +88,18 @@
         "iommu=pt"
         "nvidia-drm.modeset=1"
         "pcie_aspm=off"
-        #"video=DP-6:1920x1080@240"
-        #"video=HDMI-A-2:2560x1440@60"
+        "video=DP-1:1920x1080@240"
+        "video=DP-2:1920x1080@240"
+        "video=DP-3:1920x1080@240"
+        "video=DP-4:1920x1080@240"
+        "video=DP-5:1920x1080@240"
+        "video=DP-6:1920x1080@240"
+        "video=DP-7:1920x1080@240"
+        "video=DP-8:1920x1080@240"
+        "video=HDMI-A-1:2560x1440@60"
+        "video=HDMI-A-2:2560x1440@60"
+        "video=HDMI-B-1:2560x1440@60"
+        "video=HDMI-B-2:2560x1440@60"
       ];
       kernel.sysctl = {
         "kernel.sysrq" = true;
