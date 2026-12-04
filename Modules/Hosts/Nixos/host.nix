@@ -41,7 +41,6 @@
         };
         hardware.enableRedistributableFirmware = true;
       }
-      ../../../config.nix
       inputs.chaotic.nixosModules.default
       inputs.home-manager.nixosModules.home-manager
       inputs.sops.nixosModules.sops
