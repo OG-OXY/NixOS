@@ -5,7 +5,7 @@
   flake.homeModules.alacritty = { ... }:
   {
     programs.alacritty = {
-      enable = true;
+      enable = false;
       package = null;
       settings = {
         window = {

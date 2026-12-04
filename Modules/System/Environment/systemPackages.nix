@@ -72,10 +72,9 @@
       pkgs.age
     
       # ============================================================================
-      # 3. INTERACTIVE SHELL & TERMINAL EMULATORS
+      # 3. INTERACTIVE SHELL & TERMINAL UTIL'S & UI'S
       # ============================================================================
       pkgs.ghostty
-      pkgs.alacritty
       pkgs.yazi
       pkgs.starship
       pkgs.atuin
@@ -86,6 +85,8 @@
       pkgs.chafa
       pkgs.glow
       pkgs.tealdeer
+      pkgs.gdu
+      pkgs.dua
       pkgs.tree
       pkgs.lolcat
       
@@ -205,7 +206,7 @@
       Llama
     
       # ============================================================================
-      # 9. CLI NAVIGATION, MANIPULATION & HELPER UTILITIES
+      # 9. CLI's, MANIPULATION & HELPER UTILITIES
       # ============================================================================
       Hunspell
       pkgs.binutils
