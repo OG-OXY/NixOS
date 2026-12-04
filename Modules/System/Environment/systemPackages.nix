@@ -8,23 +8,18 @@
     environment.systemPackages = let
       Cuda = pkgs.cudaPackages_12_6;
       Kde = pkgs.kdePackages;
-      py3 = pkgs.python313Packages;
+      # py3 = pkgs.python313Packages;
       Gst = pkgs.gst_all_1;
       hunspell = pkgs.hunspell.withDicts (dicts: [
         dicts.en_US-large
       ]);
       Gsr = pkgs.gpu-screen-recorder.overrideAttrs (oldAttrs: {
         buildInputs = [ pkgs.ffmpeg_6 ] ++ (builtins.filter (p: pkgs.lib.getName p != "ffmpeg") (oldAttrs.buildInputs or []));
-        # buildInputs = (oldAttrs.nativeBuildInputs or []) ++ [
-          # pkgs.ffmpeg_6
-        # ];
       });
-      # Gsr = pkgs.gpu-screen-recorder.override {
-      #   ffmpeg = pkgs.ffmpeg_6;
-      # };
       llama = pkgs.llama-cpp-cuda.overrideAttrs (oldAttrs: {
         cmakeFlags = (oldAttrs.cmakeFlags or []) ++ [
           "-DGGML_CUDA=ON"
+          "-DGGML_NATIVE=ON"
           "-DCMAKE_CUDA_ARCHITECTURES=61"
           "-DGGML_CUDA_FORCE_MMQ=ON"
           "-DGGML_CUDA_FA_ALL_QUANTS=ON"
@@ -50,7 +45,6 @@
       pkgs.sqlite-modern-cpp
       pkgs.sqlite-utils
       pkgs.sqlite-rsync
-      pkgs.sqlite3-to-mysql
       pkgs.sqlite-vec
       pkgs.sqlit-tui
       Kde.kwin
@@ -67,7 +61,6 @@
       pkgs.fh
       pkgs.sops
       pkgs.age
-      pkgs.secretspec
     
       # ============================================================================
       # 3. INTERACTIVE SHELL & TERMINAL EMULATORS
@@ -94,15 +87,21 @@
       pkgs.vesktop
       pkgs.pavucontrol
       pkgs.qalculate-gtk
+      pkgs.localsend
+      pkgs.ventoy
     
       # ============================================================================
       # 5. GAMING, PROTON & WINE ENVIRONMENT
       # ============================================================================
       pkgs.lutris
-      pkgs.protonup-ng
+      pkgs.umu-launcher
       pkgs.winetricks
       pkgs.wineWow64Packages.staging
+      pkgs.proton-ge-bin
+      pkgs.protontricks
+      pkgs.protonplus
       pkgs.mangohud
+      pkgs.gamma-launcher
     
       # ============================================================================
       # 6. MEDIA PLAYBACK, CAPTURE, RECORDING & EDITING
@@ -198,6 +197,7 @@
       # ============================================================================
       # 9. CLI NAVIGATION, MANIPULATION & HELPER UTILITIES
       # ============================================================================
+      hunspell
       pkgs.binutils
       pkgs.pciutils
       pkgs.usbutils
@@ -214,32 +214,27 @@
       pkgs.wl-clipboard
       pkgs.cliphist
       pkgs.wtype
+      pkgs.rofi-rbw-wayland
+      pkgs.rbw
+      pkgs.w3m
       pkgs.curl
       pkgs.wget
       pkgs.wget2
       pkgs.aria2
       pkgs._7zz-rar
-      pkgs.localsend
-      pkgs.w3m
-      pkgs.rofi-rbw-wayland
-      pkgs.rbw
-      pkgs.ventoy
       pkgs.repomix
       pkgs.geminicommit
-      py3.huggingface-hub
       pkgs.monero-cli
-      hunspell
-      pkgs.gamma-launcher
-      pkgs.umu-launcher
     
       # ============================================================================
       # DISABLED PACKAGES (ORGANIZED BY SUBCATEGORY)
       # ============================================================================
       # pkgs.sway
       # pkgs.delicious-sddm-theme
-      # pkgs.wine
-      # pkgs.wine-staging
       # pkgs.nvimpager
+      # pkgs.sqlite3-to-mysql
+      # pkgs.secretspec
+      # py3.huggingface-hub
     
       # --- Disabled: Hyprland Ecosystem ---
       # pkgs.hyprpolkitagent
