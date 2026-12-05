@@ -7,14 +7,13 @@
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:denful/import-tree";
+    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
     rust-overlay.url = "github:oxalica/rust-overlay";
     emacs-overlay.url = "github:nix-community/emacs-overlay";
     rusty-clip.url = "github:OG-OXY/rusty-clip";
     llm-agents.url = "path:./Flakes/LLM-Agents";
-    chaotic = {
-      url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    nix-gaming.url = "github:fufexan/nix-gaming";
+    nix-citizen.url = "github:LovingMelody/nix-citizen";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";

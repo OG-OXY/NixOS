@@ -262,7 +262,7 @@
       # ============================================================================
       inputs.zen-browser.packages.${pkgs.system}.default
       inputs.llm-agents.packages.${pkgs.system}.default
-      # inputs.nuscripts
+      inputs.nix-citizen.packages.${pkgs.system}.rsi-launcher
       Cuda.cuda_nvcc
       Cuda.cudatoolkit
       # --- Disabled Flake Inputs ---
