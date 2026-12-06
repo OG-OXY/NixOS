@@ -1,5 +1,7 @@
 ;;; emacs.d/init.el -*- lexical-binding: t; -*-
-(setq use-package-always-ensure nil)
+(setq use-package-always-ensure nil
+      org-directory (file-truename "~/Documents/ORG/")
+      org-roam-directory org-directory)
 (require 'use-package)
 (require 'no-littering)
 (require 'nerd-icons)
@@ -111,9 +113,13 @@
 (use-package org
   :demand t
   :config
-  (setq org-directory "~/Documents/ORG/"
-	org-journal-dir (expand-file-name "journal" org-directory)
-        org-agenda-files (list org-directory)
+  (setq org-agenda-files (list
+        (expand-file-name "inbox.org" org-directory)
+        (expand-file-name "todo.org" org-directory)
+        (expand-file-name "daily" org-directory)
+        (expand-file-name "journal" org-directory))
+        +org-capture-journal-file
+        (expand-file-name "journal/journal.org" org-directory)
         org-src-fontify-natively t
         org-src-tab-acts-natively t
         org-src-preserve-indentation t
@@ -122,12 +128,24 @@
         org-hide-emphasis-markers t
         org-pretty-entities t
         org-startup-indented t
+        org-startup-folded 'content
+        org-element-use-cache t
+        font-lock-maximum-decoration t
         org-ellipsis " ▾"
         org-return-follows-link t
         org-startup-with-inline-images t
         image-use-external-converter t
         image-converter 'chafa
-        browse-url-browser-function 'browse-url-xdg-open))
+        browse-url-browser-function 'browse-url-xdg-open
+        org-tag-alist '(("nixos" . ?n)
+                        ("fish" . ?s)
+                        ("nushell" . ?u)
+                        ("emacs" . ?e)
+                        ("org" . ?o)
+                        ("helix" . ?h)
+                        ("functions" . ?f)
+                        ("scripts" . ?b)
+                        ("debug" . ?d))))
 
 (use-package org-modern
   :demand t
@@ -163,20 +181,21 @@
   :init
   (require 'sqlite3)
   (setq org-roam-v2-ack t
-        org-roam-database-connector 'sqlite3)
-  :custom
-  (setq org-roam-directory "~/Documents/ORG/"
+        org-roam-database-connector 'sqlite3
         org-roam-dailies-directory "daily/")
   :bind (("C-c n l" . org-roam-buffer-toggle)
          ("C-c n f" . org-roam-node-find)
          ("C-c n i" . org-roam-node-insert))
   :config
-  (unless (file-exists-p org-roam-directory)
-    (make-directory org-roam-directory t))
-  (unless (file-exists-p (file-name-directory org-roam-db-location))
-    (make-directory (file-name-directory org-roam-db-location) t))
   (org-roam-setup)
   (org-roam-db-autosync-mode 1))  
+
+(use-package org-journal
+  :demand t
+  :init
+  (setq org-journal-dir (expand-file-name "journal" org-directory)
+        org-journal-file-format "%Y-%m-%d.org"
+        org-journal-date-format "%A, %m/%d/%Y"))
 
 ;; --- 5. Pandoc & Markdown Integration ---
 (use-package pandoc-mode
@@ -216,4 +235,9 @@
 (unless (display-graphic-p)
   (setq tooltip-use-echo-area t))
 
-;;(org-roam-directory (file-truename (expand-file-name "roam" org-directory)))
+;; org-journal-dir (expand-file-name "journal" org-directory)
+;; (org-roam-directory (file-truename (expand-file-name "roam" org-directory)))
+;; (unless (file-exists-p org-roam-directory)
+;;   (make-directory org-roam-directory t))
+;; (unless (file-exists-p (file-name-directory org-roam-db-location))
+;;   (make-directory (file-name-directory org-roam-db-location) t))
