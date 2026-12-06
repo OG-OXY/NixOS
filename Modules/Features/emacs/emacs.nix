@@ -26,12 +26,13 @@
       epkgs.projectile
       epkgs.orderless
       epkgs.corfu
-      epkgs.org-roam
       epkgs.org-appear
       epkgs.org-modern
       epkgs.org-superstar
+      epkgs.org-roam
       epkgs.sqlite3
       epkgs.emacsql
+      epkgs.org-journal
       epkgs.forge
       epkgs.pandoc-mode
       epkgs.undo-fu-session

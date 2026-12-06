@@ -3,9 +3,6 @@
 }:
 {   
   flake.nixosModules.herdr = { pkgs, lib, ... }:
-  let
-    herdrConfig = ./config.toml;
-  in
   {
     environment.systemPackages = [
       (pkgs.runCommand "herdr-completions" {} ''
@@ -16,7 +13,7 @@
    
     # Superior tmpfiles approach
     systemd.userLinks = [
-      { path = "/home/ty/.config/herdr/config.toml"; source = "${herdrConfig}"; type = "C+"; }
+      { path = ".config/herdr/config.toml"; source = ./config.toml; type = "C+"; }
     ];
   };
 }

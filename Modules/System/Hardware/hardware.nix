@@ -112,7 +112,8 @@
       };
       extraModprobeConfig = ''
         options iwlwifi power_save=0
-        options v4l2loopback exclusive_caps=1 card_label="Virtual Screen Capture"
+        # Originally had no devices or video_nr declaration
+        options v4l2loopback devices=1 video_nr=1 exclusive_caps=1 card_label="Virtual Screen Capture"
         options mt7921_common disable_btcoex=1
       '';
       binfmt.emulatedSystems = [ "aarch64-linux" ];
@@ -175,6 +176,7 @@
           "x-systemd.idle-timeout=10m"
         ];
       };
+      # Old USB FS
       "/mnt/Ventoy" = {
         enable = false;
         device = "/dev/disk/by-partlabel/Ventoy";
@@ -187,7 +189,13 @@
         ];
       };
       # extraModprobeConfig
-      #options v4l2loopback devices=1 video_nr=1 card_label="OBS Cam" exclusive_caps=1
     };
+    swapDevices = [
+      {
+        device = "/var/lib/swapfile";
+        size = 32 * 1024;
+        priority = 10;
+      }
+    ];
   };
 }
