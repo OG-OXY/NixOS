@@ -1,4 +1,4 @@
----@diagnostic disable: lowercase-global, undefined-global
+---@diagnostic disable: lowercase-global
 
 local master_nix_dir = "/home/ty/NixOS"
 

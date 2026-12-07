@@ -41,21 +41,22 @@
               '';
             };
           };
-          noctalia = {
-            description = "Noctalia Bar Daemon";
-            wantedBy = [ "graphical-session.target" ];
-            wants = [ "graphical-session.target" ];
-            after = [ "graphical-session.target" "dbus.socket" ];
-            requires = [ "dbus.socket" ];
-            serviceConfig = {
-              Type = "simple";
-              ExecStart = "${pkgs.noctalia}/bin/noctalia";
-              Restart = "on-failure";
-              RestartSec = 1;
-              TimeoutStopSec = 10;
-              Environment = "PATH=/run/current-system/sw/bin:/etc/profiles/per-user/%u/bin";
-            };
-          };
+          # noctalia = {
+          #   enable = true;
+          #   description = "Noctalia Bar Daemon";
+          #   wantedBy = [ "graphical-session.target" ];
+          #   wants = [ "graphical-session.target" ];
+          #   after = [ "graphical-session.target" "dbus.socket" ];
+          #   requires = [ "dbus.socket" ];
+          #   serviceConfig = {
+          #     Type = "simple";
+          #     ExecStart = "${pkgs.noctalia}/bin/noctalia";
+          #     Restart = "on-failure";
+          #     RestartSec = 1;
+          #     TimeoutStopSec = 10;
+          #     Environment = "PATH=/run/current-system/sw/bin:/etc/profiles/per-user/%u/bin";
+          #   };
+          # };
           #};# Works For Sure, Original Service For Hyprland.
           #waybar = {
           #  unitConfig = {

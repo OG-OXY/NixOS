@@ -30,7 +30,8 @@
           push = "origin";
         };
         revsets = {
-          git-push = "master | exp";
+          git-push = "master";
+          # git-push = "master | exp";
         };
         fsmonitor = {
           backend = "watchman";

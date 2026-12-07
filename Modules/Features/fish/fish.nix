@@ -259,27 +259,18 @@
             sha256 = "sha256-MmGDFTgxEFgHdX95OjH3jKsVG1hdwo6bRht+Lvvqe5Y=";
           };
         }
-        # {
-        #   name = "fish-helix";
-        #   src = pkgs.fetchFromGitHub {
-        #     owner = "sshilovsky";
-        #     repo = "fish-helix";
-        #     rev = "main";
-        #     sha256 = "sha256-JqN4IbLpJFBJKNE6haZH2iFSMrLFdVh+Hbl840+xbfU=";
-        #   };
-        # }
       ];
     };
   };
   flake.nixosModules.fish = { pkgs, ... }:
   let
-    fishBin = name: path:
-      pkgs.writers.writeFishBin name (builtins.readFile path);
+    # fishBin = name: path:
+      # pkgs.writers.writeFishBin name (builtins.readFile path);
   in
   {
     programs.fish.enable = true;
     environment.systemPackages = [
-      (fishBin "jjuiLuaLs.fish" ./.fish/jjuiLuaWrapper.fish)
+      # (fishBin "jjuiLuaLs.fish" ./.fish/jjuiLuaWrapper.fish)
     ];
   };
 }
