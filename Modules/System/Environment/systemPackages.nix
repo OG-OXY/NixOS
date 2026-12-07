@@ -109,6 +109,8 @@
       pkgs.umu-launcher
       pkgs.winetricks
       pkgs.wineWow64Packages.staging
+      pkgs.appimage-run
+      pkgs.steam-run
       pkgs.protontricks
       pkgs.protonplus
       pkgs.steamtinkerlaunch
