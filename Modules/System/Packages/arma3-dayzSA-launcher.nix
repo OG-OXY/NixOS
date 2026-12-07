@@ -2,7 +2,7 @@
   ...
 }:
 {
-  flake.nixosModules.arma3-unix-launcher = { pkgs, ... }:
+  flake.nixosModules.arma3-dayzSA-launcher = { pkgs, ... }:
   let
     argparseSrc = pkgs.fetchFromGitHub {
       owner = "p-ranav";
@@ -70,7 +70,7 @@ EOF
         fi
       '';
 
-    arma3-unix-launcher = pkgs.callPackage (
+    arma3-dayzSA-launcher = pkgs.callPackage (
       {
         stdenv,
         fetchFromGitHub,
@@ -88,8 +88,8 @@ EOF
         argparse,
       }:
       stdenv.mkDerivation {
-        pname = "arma3-unix-launcher";
-        version = "master";
+        pname = "arma3-dayzSA-launcher";
+        version = "0.1.0";
 
         src = fetchFromGitHub {
           owner = "muttleyxd";
@@ -118,15 +118,6 @@ EOF
           pugixml
           argparse
         ];
-
-        # preConfigure = ''
-        #   mkdir -p ../steamworks-sdk
-        #   unzip -q ${steamworksSrc} -d ../steamworks-sdk
-        #   if [ ! -d ../steamworks-sdk/include ] && [ -d ../steamworks-sdk/sdk/public ]; then
-        #     mkdir -p ../steamworks-sdk/include
-        #     cp -r ../steamworks-sdk/sdk/public/* ../steamworks-sdk/include/
-        #   fi
-        # '';
 
         env = {
           NIX_CFLAGS_COMPILE = "-Wno-deprecated-declarations -isystem ${curlppSrc}/include";
@@ -186,6 +177,6 @@ EOF
     ) { };
   in
   {
-    environment.systemPackages = [ arma3-unix-launcher ];
+    environment.systemPackages = [ arma3-dayzSA-launcher ];
   };
 }
