@@ -23,15 +23,14 @@
       hash = "sha256-M/PYA/CW6sc7JO67b7QulogIpguZGCz5JF01mK2lHqw=";
     };
 
-    curlppSrc =
-        pkgs.runCommand "curlpp-src-patched"
-          {
-            nativeBuildInputs = [ pkgs.python3 ];
-          }
-          ''
-            cp -r ${curlppRawSrc} $out
-            chmod -R u+w $out
-            python3 - "$out/include/curlpp/Options.hpp" << 'EOF'
+    curlppSrc = pkgs.runCommand "curlpp-src-patched"
+      {
+        nativeBuildInputs = [ pkgs.python3 ];
+      }
+      ''
+        cp -r ${curlppRawSrc} $out
+        chmod -R u+w $out
+        python3 - "$out/include/curlpp/Options.hpp" << 'EOF'
 import sys
 from pathlib import Path
 
@@ -43,7 +42,7 @@ text = text.replace(
 )
 p.write_text(text)
 EOF
-          '';
+      '';
 
     steamworksDir = pkgs.runCommand "steamworks-sdk-unpacked"
       {
@@ -70,7 +69,7 @@ EOF
         fi
       '';
 
-    arma3-dayzSA-launcher = pkgs.callPackage (
+    mkLauncher = pkgs.callPackage (
       {
         stdenv,
         fetchFromGitHub,
@@ -87,8 +86,11 @@ EOF
         pugixml,
         argparse,
       }:
+      {
+        dayzLauncher ? false,
+      }:
       stdenv.mkDerivation {
-        pname = "arma3-dayzSA-launcher";
+        pname = if dayzLauncher then "dayz-linux-launcher" else "arma3-unix-launcher";
         version = "0.1.0";
 
         src = fetchFromGitHub {
@@ -153,30 +155,53 @@ EOF
               "it->at(\"path\"), e.what()" \
               "it->at(\"path\").dump(), e.what()"
 
+          substituteInPlace src/arma3-unix-launcher/mainwindow.cpp \
+            --replace-fail \
+              "it->at(\"path\"), e.what()" \
+              "it->at(\"path\").dump(), e.what()"
+
           substituteInPlace src/dayz-linux-launcher/main.cpp \
+            --replace-fail \
+              "<argparse.hpp>" \
+              "<argparse/argparse.hpp>"
+
+          substituteInPlace src/arma3-unix-launcher/main.cpp \
             --replace-fail \
               "<argparse.hpp>" \
               "<argparse/argparse.hpp>"
         '';
 
-        cmakeFlags = [
-          "-DBUILD_DAYZ_LAUNCHER=ON"
-          "-DFETCHCONTENT_FULLY_DISCONNECTED=ON"
-          "-DFETCHCONTENT_SOURCE_DIR_ARGPARSE=${argparseSrc}"
-          "-DFETCHCONTENT_SOURCE_DIR_STEAMWORKSSDK=${steamworksDir}"
-          "-DFETCHCONTENT_SOURCE_DIR_CURLPP=${curlppSrc}"
-        ];
+        cmakeFlags =
+          pkgs.lib.optional dayzLauncher "-DBUILD_DAYZ_LAUNCHER=ON"
+          ++ [
+            "-DFETCHCONTENT_FULLY_DISCONNECTED=ON"
+            "-DFETCHCONTENT_SOURCE_DIR_ARGPARSE=${argparseSrc}"
+            "-DFETCHCONTENT_SOURCE_DIR_STEAMWORKSSDK=${steamworksDir}"
+            "-DFETCHCONTENT_SOURCE_DIR_CURLPP=${curlppSrc}"
+          ];
 
         meta = {
-          description = "Arma 3 and DayZ Standalone Unix launcher";
+          description =
+            if dayzLauncher
+            then "DayZ Standalone Unix launcher"
+            else "Arma 3 Unix launcher";
           homepage = "https://github.com/muttleyxd/arma3-unix-launcher";
-          mainProgram = "arma3-unix-launcher";
+          mainProgram =
+            if dayzLauncher
+            then "dayz-linux-launcher"
+            else "arma3-unix-launcher";
           platforms = pkgs.lib.platforms.linux;
         };
       }
     ) { };
+
+    arma3Launcher = mkLauncher { dayzLauncher = false; };
+    dayzLauncherPkg = mkLauncher { dayzLauncher = true; };
   in
   {
-    environment.systemPackages = [ arma3-dayzSA-launcher ];
+    environment.systemPackages = [
+      arma3Launcher
+      dayzLauncherPkg
+    ];
   };
 }
