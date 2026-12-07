@@ -17,6 +17,7 @@
         rm -f $HOME/.nix-profile $HOME/.steampath
       '';
       file = {
+        # ".local/share/lutris/runners/proton".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/.steam/steam/compatibilitytools.d";
       };
     };
 
