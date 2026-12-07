@@ -111,6 +111,7 @@
       pkgs.wineWow64Packages.staging
       pkgs.protontricks
       pkgs.protonplus
+      pkgs.steamtinkerlaunch
       pkgs.mangohud
       pkgs.gamma-launcher
     
