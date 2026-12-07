@@ -1,8 +1,12 @@
 {
-  "workspace": {
-    "library": [
-      "/home/ty/.config/jjui/types.lua"
-    ],
-    "checkThirdParty": false
-  }
+  "workspace.library": [
+    "/home/ty/.config/jjui"
+  ],
+  "diagnostics.globals": [
+    "config"
+  ],
+  "diagnostics.disable": [
+    "missing-fields"
+  ],
+  "checkThirdParty": false
 }

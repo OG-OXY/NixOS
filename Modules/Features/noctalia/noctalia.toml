@@ -1,0 +1,246 @@
+[bar.default]
+border_width = 5.0
+capsule = true
+capsule_border = "#FF3000"
+capsule_border_width = 2.0
+capsule_fill = "#0700FF"
+capsule_foreground = "#00DBE0"
+capsule_opacity = 0.79999998211860657
+capsule_radius = 2
+center = [ "workspaces" ]
+end = [ "tray", "notifications", "network", "input_volume", "volume", "bluetooth", "control-center", "session" ]
+margin_ends = 0
+radius = 0
+start = [ "clock", "media" ]
+
+[control_center.media]
+show_visualizer = true
+
+[dock]
+border_width = 3.0
+cross_axis_padding = 6
+enabled = true
+icon_size = 34
+launcher_position = "start"
+radius = 7
+reserve_space = false
+show_dots = true
+show_instance_count = false
+smart_auto_hide = true
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [
+    "lockscreen-login-box@DP-6",
+    "lockscreen-login-box@HDMI-A-2",
+    "lockscreen-login-box@DP-3",
+    "lockscreen-login-box@HDMI-A-1"
+]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-3"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "DP-3"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-3".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-6"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "DP-6"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-6".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1082.0
+    cy = 1035.0
+    output = "HDMI-A-1"
+    placement_height = 1217.0
+    placement_width = 2163.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1082.0
+    cy = 1035.0
+    output = "HDMI-A-2"
+    placement_height = 1217.0
+    placement_width = 2163.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[notification]
+border_color = "error"
+
+[shell]
+niri_overview_close_on_launch_enabled = true
+niri_overview_type_to_launch_enabled = true
+
+    [shell.screenshot]
+    directory = "/home/ty/Pictures/Screenshots"
+    filename_pattern = "Screenshot_%m-%d-%y_%I:%M:%S-%p"
+    format = "jxl"
+    quality = 100
+    region_modifier = "alt"
+
+    [[shell.session.actions]]
+    action = "lock"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "1"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "logout"
+    command = "fish -c logout"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "2"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "lock_and_suspend"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "3"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "reboot"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "4"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "shutdown"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "5"
+    variant = "destructive"
+
+[theme]
+community_palette = "ADW"
+mode = "dark"
+shell_mode = "dark"
+source = "builtin"
+
+    [theme.templates]
+    builtin_ids = [ "btop" ]
+
+[wallpaper]
+directory = "/home/ty/NixOS/Master/Config/Theme/Wpapers"
+
+    [wallpaper.default]
+    path = "/home/ty/NixOS/Master/Config/Theme/Wpapers/gruvbox-rainbow-nix.png"
+
+    [wallpaper.last]
+    path = "/home/ty/NixOS/Master/Config/Theme/Wpapers/gruvbox-rainbow-nix.png"
+
+    [wallpaper.monitors.DP-6]
+    path = "/home/ty/NixOS/Master/Config/Theme/Wpapers/gruvbox-rainbow-nix.png"
+
+    [wallpaper.monitors.HDMI-A-2]
+    path = "/home/ty/NixOS/Master/Config/Theme/Wpapers/gruvbox-rainbow-nix.png"
+
+    [[wallpaper.favorite]]
+    builtin_palette = "Ayu"
+    palette_source = "builtin"
+    path = "/home/ty/NixOS/Master/Config/Theme/Wpapers/gruvbox-rainbow-nix.png"
+    theme_mode = "dark"
+
+[widget.clock]
+format = "{:%I:%M:%S %p | %D | %a, %h %d}"
+tooltip_format = "{:%H:%M:%S  | %D | %a, %h %d}"
+vertical_format = "{:%k:%M:%S %p | %D | %a, %h %d}"
+
+[widget.media]
+max_length = 400
+show_progress = true
+title_scroll = "on_hover"
