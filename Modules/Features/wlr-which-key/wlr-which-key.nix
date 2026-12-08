@@ -46,23 +46,28 @@
           }
           {
             key = "z";
-            desc = "Zen-Browser";
+            desc = "Zen";
             cmd = "uwsm app -- zen-beta";
           }
           {
             key = "d";
-            desc = "Doom Client";
+            desc = "Doom";
             cmd = "uwsm app -- emacsclient -s doom -c";
           }
           {
-            key = "c";
-            desc = "Emacs Client";
+            key = "e";
+            desc = "Emacs";
             cmd = "uwsm app -- emacsclient -s emacs -c";
           }
           {
-            key = "o";
-            desc = "Obsidian";
-            cmd = "uwsm app -- obsidian /home/ty/Notes/Obsidian";
+            key = "s";
+            desc = "Steam";
+            cmd = "uwsm app -- steam";
+          }
+          {
+            key = "u";
+            desc = "Lutris";
+            cmd = "uwsm app -- lutris";
           }
           {
             key = "v";
@@ -70,25 +75,20 @@
             cmd = "uwsm app -- vesktop";
           }
           {
-            key = "s";
-            desc = "OBS-Studio";
+            key = "o";
+            desc = "OBS";
             cmd = "uwsm app -- obs";
+          }
+          {
+            key = "x";
+            desc = "EasyEffects";
+            cmd = "uwsm app -- easyeffects";
           }
           {
             key = "b";
             desc = "Bitwarden";
             cmd = "uwsm app -- bitwarden";
           }
-          {
-            key = "e";
-            desc = "EasyEffects";
-            cmd = "uwsm app -- easyeffects";
-          }
-          # {
-          #   key = "y";
-          #   desc = "Yazi";
-          #   cmd = "${pkgs.ghostty}/bin/ghostty -e ${pkgs.fish}/bin/fish -i -C 'y'";
-          # }
         ];
       };
     };
