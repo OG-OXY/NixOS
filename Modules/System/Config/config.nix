@@ -54,6 +54,9 @@
         protontricks.enable = true;
         extraCompatPackages = [
           pkgs.proton-ge-bin
+          pkgs.proton-cachyos-bin
+          pkgs.proton-wineland-v3-bin
+          pkgs.proton-wineland-wow64-bin
         ];
         gamescopeSession = {
           enable = true;
@@ -62,7 +65,7 @@
             "-h" "720"
             "-W" "1920"
             "-H" "1080"
-            "-r" "239"
+            "-r" "236"
             "-f"
             "-e"
             "--force-grab-cursor"
@@ -72,16 +75,12 @@
             #"--prefer-vk-device" "10de:1b81" # For Specifying DXVK Device By PCI
           ];
           env = {
-            #DXVK_FILTER_DEVICE_NAME = "\"GeForce GTX 1070\"";
-            GBM_BACKEND = "nvidia-drm";
             __GLX_VENDOR_LIBRARY_NAME = "nvidia";
             LIBVA_DRIVER_NAME = "nvidia";
+            GBM_BACKEND = "nvidia-drm";
             NVD_BACKEND = "direct";
-            #VK_DRIVER_FILES = "/run/opengl-driver/share/vulkan/implicit_layer.d/nvidia_icd.x86_64.json";
-            #GDK_BACKEND = "x11";
-            #QT_QPA_PLATFORM = "xcb";
-            #SDL_VIDEO_DRIVER = "x11";
             PROTON_ENABLE_NVAPI = "1";
+            DXVK_FILTER_DEVICE_NAME = "NVIDIA GeForce GTX 1070";
             STEAM_EXTRA_COMPAT_TOOLS_PATHS = "$HOME/.steam/root/compatibilitytools.d";
           };
           steamArgs = [
@@ -131,9 +130,6 @@
     };
   };
 }
-  # Old Code
-  #AQ_DRM_DEVICES = "/dev/dri/by-path/pci-0000:01:00.0-card";
-  ### OBS-Debugging
-  #PIPEWIRE_NODE = "1";
-  #OBS_USE_EGL = "1";
-  ###
+# Old Code
+#VK_DRIVER_FILES = "/run/opengl-driver/share/vulkan/implicit_layer.d/nvidia_icd.x86_64.json";
+#AQ_DRM_DEVICES = "/dev/dri/by-path/pci-0000:01:00.0-card";
