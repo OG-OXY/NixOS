@@ -23,7 +23,6 @@
         noctalia-greeter = {
           enable = true;
           settings = {
-            # Force specific primary monitor if auto-detection picks the wrong one
             monitor = "ASUSTek COMPUTER INC ROG PG258Q #ASP9OUVfHcfd"; 
             appearance = {
               wallpaper = "/home/ty/NixOS/Config/Theme/Wpapers/gruvbox-rainbow-nix.png";
@@ -32,22 +31,15 @@
           };
         };
       };
-      #desktopManager.xterm.enable = false;
       greetd = {
         enable = true;
         settings = {
-          # lib.mkForce's Are Because Broken ASS Regreet Module Default Setting Weights.
           default-session = {
             command = "${pkgs.noctalia-greeter}/bin/noctalia-greeter";
             user = "greetd";
           };
         };
       }; 
-      #hardware.openrgb = {
-      #  enable = true;
-      #  package = pkgs.openrgb-with-all-plugins;
-      #  motherboard = "amd";
-      #};
       logind.settings = {
         Login = {
           IdleAction = "ignore";
