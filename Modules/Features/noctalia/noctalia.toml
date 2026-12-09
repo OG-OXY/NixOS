@@ -1,3 +1,5 @@
+config_version = 20
+
 [bar.default]
 border_width = 5.0
 capsule = true
@@ -7,14 +9,97 @@ capsule_fill = "#0700FF"
 capsule_foreground = "#00DBE0"
 capsule_opacity = 0.79999998211860657
 capsule_radius = 2
-center = [ "workspaces" ]
-end = [ "tray", "notifications", "network", "input_volume", "volume", "bluetooth", "control-center", "session" ]
+end = [ "group:g1", "group:g6", "group:g5", "group:g2" ]
 margin_ends = 0
 radius = 0
-start = [ "clock", "media" ]
+start = [ "group:g3", "group:g4" ]
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border = "#FF3000"
+    border_width = 2.0
+    enabled = true
+    fill = "#0700FF"
+    foreground = "#00DBE0"
+    id = "g1"
+    members = [ "GPU_USG", "GPU_TEMP", "GPU_VRAM_USG", "GPU_VRAM_PRCNT" ]
+    opacity = 0.79999995231628418
+    padding = 6.0
+    radius = 2.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border = "#FF3000"
+    border_width = 2.0
+    enabled = true
+    fill = "#0700FF"
+    foreground = "#00DBE0"
+    id = "g3"
+    members = [ "clock", "media" ]
+    opacity = 0.79999995231628418
+    padding = 6.0
+    radius = 2.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border = "#FF3000"
+    border_width = 2.0
+    enabled = true
+    fill = "#0700FF"
+    foreground = "#00DBE0"
+    id = "g4"
+    members = [ "cpu", "temp", "ram", "RAM_PRCNT", "SWAP" ]
+    opacity = 0.79999995231628418
+    padding = 6.0
+    radius = 2.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border = "#FF3000"
+    border_width = 2.0
+    enabled = true
+    fill = "#0700FF"
+    foreground = "#00DBE0"
+    id = "g2"
+    members = [ "bluetooth", "network", "control-center", "session" ]
+    opacity = 0.79999995231628418
+    padding = 6.0
+    radius = 2.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border = "#FF3000"
+    border_width = 2.0
+    enabled = true
+    fill = "#0700FF"
+    foreground = "#00DBE0"
+    id = "g5"
+    members = [ "input_volume", "volume" ]
+    opacity = 0.79999995231628418
+    padding = 6.0
+    radius = 2.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border = "#FF3000"
+    border_width = 2.0
+    enabled = true
+    fill = "#0700FF"
+    foreground = "#00DBE0"
+    id = "g6"
+    members = [ "tray", "notifications" ]
+    opacity = 0.79999995231628418
+    padding = 6.0
+    radius = 2.0
 
 [control_center.media]
-show_visualizer = true
+show_visualizer = false
 
 [dock]
 border_width = 3.0
@@ -162,12 +247,34 @@ border_color = "error"
 niri_overview_close_on_launch_enabled = true
 niri_overview_type_to_launch_enabled = true
 
+    [shell.launcher]
+    categories = false
+    category_icons_only = true
+    compact = true
+    layout = "simple"
+    show_navigation_labels = false
+    show_settings_button = false
+
+        [shell.launcher.providers.emoji]
+        global = false
+
+        [shell.launcher.providers.panels]
+        global = false
+
+        [shell.launcher.providers.session]
+        global = true
+
+        [shell.launcher.providers.windows]
+        global = true
+
     [shell.screenshot]
+    confirm_region = true
     directory = "/home/ty/Pictures/Screenshots"
     filename_pattern = "Screenshot_%m-%d-%y_%I:%M:%S-%p"
     format = "jxl"
     quality = 100
     region_modifier = "alt"
+    remember_last_region = true
 
     [[shell.session.actions]]
     action = "lock"
@@ -235,12 +342,47 @@ directory = "/home/ty/NixOS/Master/Config/Theme/Wpapers"
     path = "/home/ty/NixOS/Master/Config/Theme/Wpapers/gruvbox-rainbow-nix.png"
     theme_mode = "dark"
 
+[widget.GPU_TEMP]
+stat = "gpu_temp"
+type = "sysmon"
+
+[widget.GPU_USG]
+stat = "gpu_usage"
+type = "sysmon"
+visualization = "none"
+
+[widget.GPU_VRAM_USG]
+stat = "gpu_vram_used"
+type = "sysmon"
+
+[widget.RAM_PRCNT]
+stat = "ram_pct"
+type = "sysmon"
+visualization = "none"
+
+[widget.SWAP]
+stat = "swap_pct"
+type = "sysmon"
+visualization = "none"
+
+[widget.GPU_VRAM_PRCNT]
+stat = "gpu_vram"
+type = "sysmon"
+visualization = "none"
+
 [widget.clock]
 format = "{:%I:%M:%S %p | %D | %a, %h %d}"
 tooltip_format = "{:%H:%M:%S  | %D | %a, %h %d}"
 vertical_format = "{:%k:%M:%S %p | %D | %a, %h %d}"
 
+[widget.cpu]
+visualization = "none"
+
 [widget.media]
-max_length = 400
+max_length = 150
 show_progress = true
 title_scroll = "on_hover"
+
+[widget.network]
+peek = true
+show_vpn_label = true
