@@ -11,21 +11,11 @@
   in
   {
     programs = {
-      niri.enable = true;
-      uwsm = {
-        enable = true;
-        waylandCompositors = {
-          niri = {
-            prettyName = "Niri";
-            comment = "Niri Scrollable Tiling Compositor Managed by UWSM.";
-            binPath = "${pkgs.niri}/bin/niri";
-          };
-        };
-      };
       direnv = {
         enable = true;
         nix-direnv.enable = true;
         enableFishIntegration = true;
+        enableNushellIntegration = true;
       };
       gamemode = {
         enable = true;
@@ -69,10 +59,6 @@
             "-f"
             "-e"
             "--force-grab-cursor"
-            # "--mangoapp"
-            #"-fs" # Enable True Fullscreen
-            #"--rt" # Real-time process scheduling for lower latency
-            #"--prefer-vk-device" "10de:1b81" # For Specifying DXVK Device By PCI
           ];
           env = {
             __GLX_VENDOR_LIBRARY_NAME = "nvidia";
@@ -133,3 +119,8 @@
 # Old Code
 #VK_DRIVER_FILES = "/run/opengl-driver/share/vulkan/implicit_layer.d/nvidia_icd.x86_64.json";
 #AQ_DRM_DEVICES = "/dev/dri/by-path/pci-0000:01:00.0-card";
+# Gamescope Session Args
+# "--mangoapp"
+#"-fs" # Enable True Fullscreen
+#"--rt" # Real-time process scheduling for lower latency
+#"--prefer-vk-device" "10de:1b81" # For Specifying DXVK Device By PCI
