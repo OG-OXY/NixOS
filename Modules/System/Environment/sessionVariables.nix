@@ -15,9 +15,10 @@
         XDG_SESSION_TYPE = "wayland";
         NIXOS_OZONE_WL = "1";
         ELECTRON_OZONE_PLATFORM_HINT = "auto";
+
+        # Editor
         EDITOR = "hx";
         VISUAL = "hx";
-        MANGOHUD = "0";
 
         # Tool Backends
         GDK_BACKEND = "wayland,x11";
@@ -51,10 +52,13 @@
         VKD3D_SHADER_CACHE_PATH = "$HOME/.cache/vkd3d";
 
         # Gaming Debug
-        # PROTON_LOG = "1";
-        # DXVK_LOG_LEVEL = "warn";
-        # VKD3D_DEBUG = "warn";
-        # VKD3D_LOG_FILE = "/tmp/vkd3d.log";
+        PROTON_LOG = "1";
+        DXVK_LOG_LEVEL = "warn";
+        VKD3D_DEBUG = "warn";
+        VKD3D_LOG_FILE = "/tmp/vkd3d.log";
+
+        # Misc
+        MANGOHUD = "0";
 
         # SSH & AI
         SSH_AUTH_SOCK = "/home/ty/.bitwarden-ssh-agent.sock";
