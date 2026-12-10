@@ -5,8 +5,8 @@
   flake.nixosModules.llama-cpp = { pkgs, lib, ... }:
   let
     modelsIni = ./models-preset.ini;
-    opencodeConfig = ../agent/opencode-config.json;
-    gooseConfig = ../agent/goose-config.yaml;
+    opencodeConfig = ../agents/opencode-config.json;
+    gooseConfig = ../agents/goose-config.yaml;
     # grammarFile = ./tools.gbnf;
     # jsonSchema = ./tooling.json;
   in
@@ -22,7 +22,6 @@
         temp = 0.6;
         repeat-penalty = 1.00;
         api-key = "$LLAMA_API_KEY";
-        # reasoning-format = "none";
         reasoning = "off";
         log-verbosity = 4;
         no-warmup = true;
@@ -54,11 +53,9 @@
           EnvironmentFile = "/run/secrets/rendered/secrets.env";
         };
       };
-      tmpfiles.rules = [
-        "d /home/ty/.config/goose 0755 ty users -"
-        "d /home/ty/.config/opencode 0755 ty users -"
-        "C+ /home/ty/.config/goose/config.yaml 0644 ty users - ${gooseConfig}"
-        "L+ /home/ty/.config/opencode/opencode.json 0644 ty users - ${opencodeConfig}"
+      userLinks = [
+        { path = ".config/goose/config.yaml"; source = "${gooseConfig}"; type = "C+"; }
+        { path = ".config/opencode/opencode.json"; source = "${opencodeConfig}"; }
       ];
     };
   };

@@ -2,92 +2,9 @@
   ...
 }:
 {
-  flake.nixosModules.services = { pkgs, ... }:
+  flake.nixosModules.services = { ... }:
   {
     services = {
-      xserver = {
-        enable = true;
-        extraConfig = ''
-          Section "ServerFlags"
-            Option "AutoAddGPU" "true"
-          EndSection
-        
-          Section "Device"
-            Identifier "GTX1070"
-            Driver "nvidia"
-            BusID "PCI:1:0:0"
-          EndSection
-        '';
-      };
-      displayManager = {
-        noctalia-greeter = {
-          enable = true;
-          settings = {
-            monitor = "ASUSTek COMPUTER INC ROG PG258Q #ASP9OUVfHcfd"; 
-            appearance = {
-              wallpaper = "/home/ty/NixOS/Config/Theme/Wpapers/gruvbox-rainbow-nix.png";
-              blur = true;
-            };
-          };
-        };
-      };
-      greetd = {
-        enable = true;
-        settings = {
-          default-session = {
-            command = "${pkgs.noctalia-greeter}/bin/noctalia-greeter";
-            user = "greetd";
-          };
-        };
-      }; 
-      logind.settings = {
-        Login = {
-          IdleAction = "ignore";
-          HandlePowerKey = "ignore";
-          HandleLidSwitch = "ignore";
-          HandleLidSwitchExternalPower = "ignore";
-        };
-      };
-      pipewire = {
-        enable = true;
-        alsa.enable = true;
-        alsa.support32Bit = true;
-        pulse.enable = true;
-        extraConfig.pipewire = {
-          "99-client-quality" = {
-            "context.properties" = {
-              "default.clock.rate" = 48000;
-              "default.clock.allowed-rates" = [ 44100 48000 96000 ];
-              "default.clock.quantum" = 64;
-              "default.clock.min-quantum" = 32;
-              "default.clock.max-quantum" = 2048;
-            };
-          };
-        };
-      };
-      zram-generator = {
-        enable = true;
-        settings = {
-          zram0 = {
-            compression-algorithm = "lz4";
-            zram-size = 16384;
-          };
-        };
-      };
-      openssh = {
-        enable = true;
-        settings = {
-          PasswordAuthentication = false;
-          PermitRootLogin = "no";
-        };
-      };
-      kmscon = {
-        enable = true;
-        config = {
-          hwaccel = true;
-          colors = "#121212,#ff4433,#33cc55,#ffaa22,#2255ff,#cc33ff,#00e5ff,#e0e0e0,#555555,#ff6655,#55ff77,#ffcc44,#4477ff,#ff55ff,#55ffff,#ffffff";
-        };
-      };
       dbus.enable = true;
       gnome.gnome-keyring.enable = true;
       power-profiles-daemon.enable = true;
