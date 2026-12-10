@@ -131,12 +131,14 @@
       pkgs.grim
       pkgs.slurp
       pkgs.wl-screenrec
+      pkgs.guvcview
       Gsr
     
       # Format Processing, Metadata & Encoding Core
       pkgs.ffmpeg_6-full
       pkgs.imagemagick
       pkgs.poppler-utils
+      pkgs.v4l-utils
       pkgs.exiftool
       pkgs.resvg
       pkgs.pandoc
