@@ -107,8 +107,8 @@
       Bottles
       pkgs.lutris
       pkgs.umu-launcher
+      pkgs.winePackages.stagingFull
       pkgs.winetricks
-      pkgs.wineWow64Packages.staging
       pkgs.appimage-run
       pkgs.steam-run
       pkgs.protontricks
