@@ -264,13 +264,18 @@
   };
   flake.nixosModules.fish = { pkgs, ... }:
   let
-    # fishBin = name: path:
-      # pkgs.writers.writeFishBin name (builtins.readFile path);
+    fishBin = name: path:
+      pkgs.writers.writeFishBin name (builtins.readFile path);
   in
   {
-    programs.fish.enable = true;
+    programs.fish = {
+      enable = true;
+      interactiveShellInit = ''
+        complete -c arserver -f -a '(basename -s .json "$HOME/.local/share/Steam/steamapps/compatdata/1874880/pfx/drive_c/users/steamuser/Documents/My Games/ArmaReforger/serverConfigs"/*.json 2>/dev/null)'
+      '';
+    };
     environment.systemPackages = [
-      # (fishBin "jjuiLuaLs.fish" ./.fish/jjuiLuaWrapper.fish)
+      (fishBin "arserver" ./.fish/arserver.fish)
     ];
   };
 }

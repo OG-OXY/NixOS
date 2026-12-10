@@ -4,11 +4,6 @@
 }:
 {
   flake.nixosModules.config = { pkgs, lib, self, ... }:
-  let
-    Steam = pkgs.steam.override {
-      extraArgs = "-silent";
-    };
-  in
   {
     programs = {
       direnv = {
@@ -33,44 +28,6 @@
             start = "${pkgs.libnotify}/bin/notify-send 'GameMode started'";
             end = "${pkgs.libnotify}/bin/notify-send 'GameMode ended'";
           };
-        };
-      };
-      steam = {
-        enable = true;
-        package = Steam;
-        remotePlay.openFirewall = true;
-        dedicatedServer.openFirewall = true;
-        localNetworkGameTransfers.openFirewall = true;
-        protontricks.enable = true;
-        extraCompatPackages = [
-          pkgs.proton-ge-bin
-          pkgs.proton-cachyos-bin
-          pkgs.proton-wineland-v3-bin
-          pkgs.proton-wineland-wow64-bin
-        ];
-        gamescopeSession = {
-          enable = true;
-          args = [
-            "-w" "1280"
-            "-h" "720"
-            "-W" "1920"
-            "-H" "1080"
-            "-r" "236"
-            "-f"
-            "-e"
-            "--force-grab-cursor"
-          ];
-          env = {
-            __GLX_VENDOR_LIBRARY_NAME = "nvidia";
-            LIBVA_DRIVER_NAME = "nvidia";
-            GBM_BACKEND = "nvidia-drm";
-            NVD_BACKEND = "direct";
-            PROTON_ENABLE_NVAPI = "1";
-            DXVK_FILTER_DEVICE_NAME = "NVIDIA GeForce GTX 1070";
-            STEAM_EXTRA_COMPAT_TOOLS_PATHS = "$HOME/.steam/root/compatibilitytools.d";
-          };
-          steamArgs = [
-          ];
         };
       };
       obs-studio = {

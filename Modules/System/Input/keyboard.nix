@@ -5,7 +5,7 @@
   flake.nixosModules.keyboard = { ... }:
   {
     boot.kernelParams = [
-      "kbd.repeat_delay=285"
+      "kbd.repeat_delay=295"
       "kbd.repeat_rate=45"
     ];
     # --- System-wide XKB & Console Keyboard ---

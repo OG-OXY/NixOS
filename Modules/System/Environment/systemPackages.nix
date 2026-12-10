@@ -111,6 +111,8 @@
       pkgs.winetricks
       pkgs.appimage-run
       pkgs.steam-run
+      pkgs.steam-tui
+      pkgs.steamcmd
       pkgs.protontricks
       pkgs.protonplus
       pkgs.steamtinkerlaunch
@@ -213,7 +215,6 @@
       # ============================================================================
       # 9. CLI's, MANIPULATION & HELPER UTILITIES
       # ============================================================================
-      Hunspell
       pkgs.binutils
       pkgs.pciutils
       pkgs.usbutils
@@ -241,6 +242,7 @@
       pkgs.repomix
       pkgs.geminicommit
       pkgs.monero-cli
+      Hunspell
     
       # ============================================================================
       # DISABLED PACKAGES (ORGANIZED BY SUBCATEGORY)
