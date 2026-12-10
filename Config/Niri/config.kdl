@@ -25,7 +25,7 @@ input {
         // Perfect or maybe a little lower? 40?
         repeat-rate 45
         // Set to 275-295 (285/295 perfect?)
-        repeat-delay 285
+        repeat-delay 295
         xkb {
             layout "us"
         }
