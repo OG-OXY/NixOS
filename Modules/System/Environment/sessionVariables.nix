@@ -43,9 +43,12 @@
 
         # DXVK DX8-11 Vulkan Translation Layer (DirectX 8-11)
         DXVK_FILTER_DEVICE_NAME = "NVIDIA GeForce GTX 1070";
+        DXVK_STATE_CACHE_PATH = "/home/ty/.cache/dxvk";
+        DXVK_SHADER_CACHE_PATH = "/home/ty/.cache/dxvk";
 
         # VKD3D DX12 Vulkan Translation Layer (DirectX 12)
         VKD3D_CONFIG = "no_upload_hvv";
+        VKD3D_SHADER_CACHE_PATH = "$HOME/.cache/vkd3d";
 
         # Gaming Debug
         # PROTON_LOG = "1";
