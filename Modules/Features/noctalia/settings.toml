@@ -9,6 +9,7 @@ capsule_fill = "#0700FF"
 capsule_foreground = "#00DBE0"
 capsule_opacity = 0.79999998211860657
 capsule_radius = 2
+center = [ "workspaces" ]
 end = [ "group:g1", "group:g6", "group:g5", "group:g2" ]
 margin_ends = 0
 radius = 0
@@ -386,3 +387,6 @@ title_scroll = "on_hover"
 [widget.network]
 peek = true
 show_vpn_label = true
+
+[widget.workspaces]
+hide_when_empty = true
