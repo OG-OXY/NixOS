@@ -2,9 +2,10 @@
   ...
 }:
 {
-  flake.homeModules.fish = { pkgs, lib, ... }:
+  flake.homeModules.fish = { pkgs, ... }:
   let
     fnBody = path: builtins.readFile path;
+    cfgDir = "/home/ty/.local/share/armaR/configs";
   in
   {
     programs.fish = {
@@ -67,6 +68,26 @@
               obs-cmd scene switch "Monitor 2"
             else
               obs-cmd scene switch "Monitor 1"
+            end
+          '';
+        };
+        ars = {
+          description = "Start Arma Reforger Server Service With a Configuration";
+          body = ''
+            set -l cfg (string replace -r '\.json$' "" -- "$argv[1]")
+            if test -z "$cfg"
+              set cfg LRML
+            end
+
+            set -l unit "arserver@$cfg.service"
+            set -l flags $argv[2..-1]
+
+            if systemctl is-active --quiet $unit
+              echo "Stopping $unit..."
+              doas systemctl stop $flags $unit
+            else
+              echo "Starting $unit..."
+              doas systemctl start $flags $unit
             end
           '';
         };
@@ -209,20 +230,9 @@
             ${pkgs.fastfetch}/bin/fastfetch
         end
 
-        # Not Needed with Home-manager direnv integrations
-        # Also pretty sure this effects devenv to because devenv uses direnv behind the scenes
-        # if type -q direnv
-        #     ${lib.getExe pkgs.direnv} hook fish | source
-        # end
-        # Uncomment this if cding into devenvs no longer autostarts them.
-        # if type -q devenv
-        #     ${lib.getExe pkgs.devenv} hook fish | source
-        # end
-        # Not Needed with home manager integrations
-        # ${pkgs.starship}/bin/starship init fish | source
-        # ${pkgs.zoxide}/bin/zoxide init fish --cmd cd | source
-        # Not how this works. look into atuin-fish-config.fish
-        # ${pkgs.atuin}/bin/atuin init fish | source
+        if type -q devenv
+            devenv hook fish | source
+        end
       '';
 
       plugins =
@@ -261,21 +271,52 @@
         }
       ];
     };
+    xdg.configFile = {
+      "fish/completions/arserver.fish".text = ''
+        complete -c arserver -f -a '(basename -s .json "${cfgDir}"/*.json 2>/dev/null)'
+        complete -c arserver -l no-update -d 'Skip steamcmd app_update'
+        complete -c arserver -l dry-sync -d 'Preview mod sync without moving files'
+      '';
+      "fish/completions/arsync.fish".text = ''
+        complete -c arsync -f -a '(basename -s .json "${cfgDir}"/*.json 2>/dev/null)'
+        complete -c arsync -l dry-run -d 'Preview mod sync without moving files'
+        complete -c arsync -s h -l help -d 'Show usage'
+      '';
+      "fish/completions/ars.fish".text = ''
+        complete -c ars -f
+        complete -c ars -n '__fish_is_first_arg' -a '(basename -s .json "${cfgDir}"/*.json 2>/dev/null)' -d 'Server config'
+        complete -c ars -n 'not __fish_is_first_arg' -l no-block -d 'Do not wait for operation to finish'
+        complete -c ars -n 'not __fish_is_first_arg' -l runtime -d 'Stop/start until next reboot'
+      '';
+    };
   };
   flake.nixosModules.fish = { pkgs, ... }:
   let
-    fishBin = name: path:
-      pkgs.writers.writeFishBin name (builtins.readFile path);
+    # fishBin = name: path:
+    #   pkgs.writers.writeFishBin name (builtins.readFile path);
+    arsyncPy = pkgs.writers.writePython3Bin "arsync-sync" {
+      flakeIgnore = [ "E501" ];
+    } (builtins.readFile ./.fish/arsync.py);
+
+    arsyncFish = pkgs.writers.writeFishBin "arsync" (
+      builtins.replaceStrings
+        [ "exec arsync-sync" ]
+        [ "exec ${arsyncPy}/bin/arsync-sync" ]
+        (builtins.readFile ./.fish/arsync.fish)
+    );
+
+    arserverFish = pkgs.writers.writeFishBin "arserver" (
+      builtins.readFile ./.fish/arserver.fish
+    );
   in
   {
-    programs.fish = {
-      enable = true;
-      interactiveShellInit = ''
-        complete -c arserver -f -a '(basename -s .json "$HOME/.local/share/Steam/steamapps/compatdata/1874880/pfx/drive_c/users/steamuser/Documents/My Games/ArmaReforger/serverConfigs"/*.json 2>/dev/null)'
-      '';
-    };
+    programs.fish.enable = true;
     environment.systemPackages = [
-      (fishBin "arserver" ./.fish/arserver.fish)
+      arsyncPy
+      arsyncFish
+      arserverFish
+      # (fishBin "arsync" ./.fish/arsync.fish)
+      # (fishBin "arserver" ./.fish/arserver.fish)
     ];
   };
 }

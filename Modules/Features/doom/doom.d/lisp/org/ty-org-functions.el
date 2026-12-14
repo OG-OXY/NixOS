@@ -193,4 +193,20 @@
     (flymake-mode 1))
   (add-hook 'org-mode-hook #'ty/setup-org-flymake))
 
+(after! (org flymake)
+  ;; 1. Keep your backend's safety flag set so Flymake doesn't reject it on symbol checks
+  (put 'ty/org-flymake-backend 'flymake-always-safe t)
+
+  ;; 2. Bypass Flymake disabling ty/org-flymake-backend on untrusted-content user-errors
+  (defun ty/flymake-ignore-untrusted-disable (orig-fn backend &rest args)
+    (if (eq backend 'ty/org-flymake-backend)
+        (condition-case err
+            (apply orig-fn backend args)
+          (user-error
+           (unless (string-match-p "untrusted content" (error-message-string err))
+             (signal (car err) (cdr err)))))
+      (apply orig-fn backend args)))
+
+  (advice-add 'flymake--disable-backend :around #'ty/flymake-ignore-untrusted-disable))
+
 (provide 'ty-org-functions)

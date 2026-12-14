@@ -37,6 +37,10 @@
 	  :prefix "f"
 	  :desc "Find Directory" "d" #'dired)
 
+(use-package! fish-mode
+  :defer t
+  :mode "\\.fish\\'")
+
 ;; Org
 (after! org
   (setq org-agenda-files (list
@@ -94,6 +98,9 @@
         org-modern-list '((?- . "•") ;; 
                           (?+ . "➤")
                           (?* . "✸"))))
+
+(after! org
+  (add-to-list 'org-src-lang-modes '("fish" . fish)))
 
 ;; Org-Appear (reveals org syntax on cursor hover)
 (after! org-appear

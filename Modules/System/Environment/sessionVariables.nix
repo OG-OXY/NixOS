@@ -44,8 +44,8 @@
 
         # DXVK DX8-11 Vulkan Translation Layer (DirectX 8-11)
         DXVK_FILTER_DEVICE_NAME = "NVIDIA GeForce GTX 1070";
-        DXVK_STATE_CACHE_PATH = "/home/ty/.cache/dxvk";
-        DXVK_SHADER_CACHE_PATH = "/home/ty/.cache/dxvk";
+        DXVK_STATE_CACHE_PATH = "$HOME/.cache/dxvk";
+        DXVK_SHADER_CACHE_PATH = "$HOME/.cache/dxvk";
 
         # VKD3D DX12 Vulkan Translation Layer (DirectX 12)
         VKD3D_CONFIG = "no_upload_hvv";
@@ -55,10 +55,11 @@
         PROTON_LOG = "1";
         DXVK_LOG_LEVEL = "warn";
         VKD3D_DEBUG = "warn";
-        VKD3D_LOG_FILE = "/tmp/vkd3d.log";
+        VKD3D_LOG_FILE = "$HOME/.tmp/vkd3d.log";
 
         # Misc
-        MANGOHUD = "0";
+        # MANGOHUD = "1";
+        # MANGOHUD_CONFIG = "fps_limit=90";
 
         # SSH & AI
         SSH_AUTH_SOCK = "/home/ty/.bitwarden-ssh-agent.sock";

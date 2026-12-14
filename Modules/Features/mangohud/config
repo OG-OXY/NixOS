@@ -1,0 +1,10 @@
+fps_limit=90
+frametime
+gpu_stats
+gpu_temp
+vram
+ram
+cpu_stats
+cpu_temp
+pci_dev=0000:01:00.0
+toggle_hud=Shift_R+F12
