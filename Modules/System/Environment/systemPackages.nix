@@ -116,7 +116,6 @@
       pkgs.protontricks
       pkgs.protonplus
       pkgs.steamtinkerlaunch
-      pkgs.mangohud
       pkgs.gamma-launcher
     
       # ============================================================================
@@ -267,13 +266,13 @@
       # ============================================================================
       # ACTIVE FLAKE INPUTS & HARDWARE ACCELERATION TOOLCHAINS
       # ============================================================================
-      inputs.zen-browser.packages.${pkgs.system}.default
-      inputs.llm-agents.packages.${pkgs.system}.default
-      inputs.nix-citizen.packages.${pkgs.system}.rsi-launcher
+      inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
+      inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.default
+      inputs.nix-citizen.packages.${pkgs.stdenv.hostPlatform.system}.rsi-launcher
       Cuda.cuda_nvcc
       Cuda.cudatoolkit
       # --- Disabled Flake Inputs ---
-      # inputs.nvf.packages.${pkgs.system}.default
+      # inputs.nvf.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
   };
 }

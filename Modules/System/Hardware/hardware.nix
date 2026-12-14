@@ -122,35 +122,40 @@
           "nofail"
           "exec"
           "noatime"
+          "nodiratime"
           "x-systemd.automount"
-          "x-systemd.device-timeout=5s"
-          "x-systemd.idle-timeout=10m"
+          "x-systemd.device-timeout=30s"
+          "x-systemd.before=display-manager.service"
         ];
       };
       "/home/ty/HDD/Storage" = {
         device = "/dev/disk/by-partlabel/400GB-HDD";
         fsType = "ext4";
+        depends = [ "/home/ty/HDD" ];
         options = [
           "defaults"
           "nofail"
-          "noatime"
           "exec"
+          "noatime"
+          "nodiratime"
           "x-systemd.automount"
-          "x-systemd.device-timeout=5s"
-          "x-systemd.idle-timeout=10m"
+          "x-systemd.device-timeout=30s"
+          "x-systemd.before=display-manager.service"
         ];
       };
       "/home/ty/HDD/Pictures/Backup" = {
         device = "/dev/disk/by-partlabel/300GB-HDD";
         fsType = "ext4";
+        depends = [ "/home/ty/HDD" ];
         options = [
           "defaults"
           "nofail"
-          "noatime"
           "exec"
+          "noatime"
+          "nodiratime"
           "x-systemd.automount"
-          "x-systemd.device-timeout=5s"
-          "x-systemd.idle-timeout=10m"
+          "x-systemd.device-timeout=30s"
+          "x-systemd.before=display-manager.service"
         ];
       };
     };

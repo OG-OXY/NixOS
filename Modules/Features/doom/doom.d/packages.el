@@ -1,4 +1,5 @@
 ;;; doom.d/packages.el -*- lexical-binding: t; -*-
+(package! fish-mode)
 (package! command-log-mode)
 (package! majutsu)
 (package! pandoc-mode)

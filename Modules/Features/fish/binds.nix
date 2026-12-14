@@ -3,9 +3,9 @@
   ...
 }:
 {  
-  flake.nixosModules.fishKeyBinds = { pkgs, ... }:
+  flake.homeModules.fishKeyBinds = { pkgs, ... }:
   let
-    rustyClip = inputs.rusty-clip.packages.${pkgs.system}.default;
+    rustyClip = inputs.rusty-clip.packages.${pkgs.stdenv.hostPlatform.system}.default;
     fishBinds = pkgs.writeText "binds.fish" ''
       # This hook runs AFTER Fish finishes its keymap resets, making the bind stick
       function fish_user_key_bindings
@@ -62,10 +62,11 @@
     '';
   in
   {
-    systemd.tmpfiles.rules = [
-      "d /home/ty/.config/fish 0755 ty users -"
-      "d /home/ty/.config/fish/conf.d 0755 ty users -"
-      "L+ /home/ty/.config/fish/conf.d/user-binds.fish 0644 ty users - ${fishBinds}"
-    ];
+    xdg.configFile."fish/conf.d/user-binds.fish".source = fishBinds;
+    # systemd.tmpfiles.rules = [
+    #   "d /home/ty/.config/fish 0755 ty users -"
+    #   "d /home/ty/.config/fish/conf.d 0755 ty users -"
+    #   "L+ /home/ty/.config/fish/conf.d/user-binds.fish 0644 ty users - ${fishBinds}"
+    # ];
   };
 }

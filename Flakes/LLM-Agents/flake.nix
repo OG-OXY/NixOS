@@ -27,8 +27,8 @@
       packages = forAllSystems (
         system:
         let
-          llm = llm-agents.packages.${pkgs.system};
           pkgs = nixpkgs.legacyPackages.${system};
+          llm = llm-agents.packages.${system};
         in
         {
           inherit config;
