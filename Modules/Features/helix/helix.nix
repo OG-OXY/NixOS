@@ -4,15 +4,9 @@
 { 
   flake.nixosModules.helix = { pkgs, ... }:
   let
-    helixConfig = ./config.toml;
-    helixLanguages = ./languages.toml;
-    helixTheme = ./theme.toml;
     Rust = pkgs.rust-bin.stable.latest.default.override {
       extensions = [ "rust-src" "rust-analyzer" "clippy" "rustfmt" ];
     };
-    initSCM = ./init.scm;
-    helixSCM = ./helix.scm;
-    efmConfig = ./efm-langserver.yaml;
   in
   {
     environment = {
@@ -76,14 +70,19 @@
         pkgs.jqfmt
       ];
     };
-
-    systemd.userLinks = [
-      { path = ".config/helix/config.toml"; source = helixConfig; }
-      { path = ".config/helix/languages.toml"; source = helixLanguages; }
-      { path = ".config/helix/themes/base16_custom.toml"; source = helixTheme; }
-      { path = ".config/helix/init.scm"; source = initSCM; }
-      { path = ".config/helix/helix.scm"; source = helixSCM; }
-      { path = ".config/efm-langserver/config.yaml"; source = efmConfig; }
-    ];
+  };
+  flake.homeModules.helix = { config, ... }:
+  {
+    xdg.configFile = {
+      "helix/config.toml".source = config.lib.file.mkOutOfStoreSymlink ./config.toml;
+      "helix/languages.toml".source = config.lib.file.mkOutOfStoreSymlink ./languages.toml;
+      "helix/themes/base16_custom.toml".source = config.lib.file.mkOutOfStoreSymlink ./theme.toml;
+      "helix/init.scm".source = config.lib.file.mkOutOfStoreSymlink ./steel/init.scm;
+      "helix/helix.scm".source = config.lib.file.mkOutOfStoreSymlink ./steel/helix.scm;
+      "efm-langserver/config.yaml".source = config.lib.file.mkOutOfStoreSymlink ./efm-langserver.yaml;
+    };
+    home.file = {
+      ".local/share/steel/cogs".source = config.lib.file.mkOutOfStoreSymlink ./steel;
+    };
   };
 }
