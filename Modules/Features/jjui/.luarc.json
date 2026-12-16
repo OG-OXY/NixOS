@@ -8,8 +8,7 @@
   },
   "diagnostics": {
     "disable": [
-      "missing-fields",
-      "lowercase-global"
+      "missing-fields"
     ]
   }
 }
