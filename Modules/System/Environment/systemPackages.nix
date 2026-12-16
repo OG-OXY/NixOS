@@ -132,7 +132,6 @@
       pkgs.grim
       pkgs.slurp
       pkgs.wl-screenrec
-      pkgs.guvcview
       Gsr
     
       # Format Processing, Metadata & Encoding Core
