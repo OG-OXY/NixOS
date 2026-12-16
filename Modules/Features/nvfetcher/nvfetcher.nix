@@ -5,8 +5,8 @@
   flake.nixosModules.nvfetcher = { pkgs, ... }:
   let
     configFile = ./config.toml;
-    sourcesDir = "/home/ty/NixOS/Modules/Features/nvfetcher/_sources";
-    sourcesFile = "${sourcesDir}/generated.nix";
+    sourcesDir = "/home/ty/NixOS/Sources";
+    sourcesFile = ../../../Sources/generated.nix;
     sources =
       if builtins.pathExists sourcesFile
       then pkgs.callPackage sourcesFile { }
