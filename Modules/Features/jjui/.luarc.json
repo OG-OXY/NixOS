@@ -1,12 +1,15 @@
 {
-  "workspace.library": [
-    "/home/ty/.config/jjui"
-  ],
-  "diagnostics.globals": [
-    "config"
-  ],
-  "diagnostics.disable": [
-    "missing-fields"
-  ],
-  "checkThirdParty": false
+  "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+  "workspace": {
+    "checkThirdParty": false,
+    "library": [
+      "/home/ty/NixOS/Modules/Features/jjui/types.lua"
+    ]
+  },
+  "diagnostics": {
+    "disable": [
+      "missing-fields",
+      "lowercase-global"
+    ]
+  }
 }

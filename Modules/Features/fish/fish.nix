@@ -130,10 +130,11 @@
         jgp = "jj git push --all --allow-empty-description";
         jgpb = "jj git push --bookmark";
         nr = "nix run nixpkgs#";
-        nrs = "nh os switch .";
+        nrs = "nvfetch-update; and nh os switch .";
         nrsu = "nh os switch . --update";
         nrt = "nh os test .";
-        nrtu = "nh os test . --update";
+        nrtu = "nvfetch-update; and nh os test . --update";
+        nvf = "nvfetch-update";
         nrvm = "nh os vm-build .";
         vm = "./result/bin/run-nixos-vm";
         nrb = "nh os build .";
