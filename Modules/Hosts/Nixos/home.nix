@@ -2,7 +2,7 @@
   ...
 }:
 {
-  flake.homeModules.home = { ... }:
+  flake.homeModules.home = { pkgs, lib, ... }:
   {
     home = {
       stateVersion = "26.11";
@@ -13,9 +13,14 @@
         EDITOR = "hx";
         VISUAL = "hx";
       };
-      activation.removeLegacyNixArtifacts = ''
-        rm -f $HOME/.nix-profile $HOME/.steampath
-      '';
+      activation = {
+        garbageCollect = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+          rm -f $HOME/.nix-profile $HOME/.steampath
+          ${pkgs.findutils}/bin/find "$HOME" \
+            -path '/home/ty/NixOS/.helix' -prune -o \
+            -name '.helix' -exec ${pkgs.coreutils}/bin/rm -rf {} +
+        '';
+      };
     };
 
     programs = {
