@@ -15,10 +15,15 @@
       };
       activation = {
         garbageCollect = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-          rm -f $HOME/.nix-profile $HOME/.steampath
+          rm -f $HOME/.nix-profile $HOME/.steampath || true
           ${pkgs.findutils}/bin/find "$HOME" \
             -path '/home/ty/NixOS/.helix' -prune -o \
-            -name '.helix' -exec ${pkgs.coreutils}/bin/rm -rf {} +
+            -name '.helix' -exec ${pkgs.bash}/bin/sh -c '
+              for p do
+                ${pkgs.coreutils}/bin/chmod -R u+w "$p" 2>/dev/null || true
+                ${pkgs.coreutils}/bin/rm -rf "$p" 2>/dev/null || true
+              done
+            ' _ {} +
         '';
       };
     };
