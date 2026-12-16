@@ -14,8 +14,10 @@
         VISUAL = "hx";
       };
       activation = {
+        deprecatedNix = ''
+          rm -f $HOME/.nix-profile $HOME/.steampath
+        '';
         garbageCollect = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-          rm -f $HOME/.nix-profile $HOME/.steampath || true
           ${pkgs.findutils}/bin/find "$HOME" \
             -path '/home/ty/NixOS/.helix' -prune -o \
             -name '.helix' -exec ${pkgs.bash}/bin/sh -c '

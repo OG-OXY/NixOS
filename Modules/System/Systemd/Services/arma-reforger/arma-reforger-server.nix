@@ -64,8 +64,8 @@
     home.file = {
       ".local/share/Steam/steamapps/compatdata/1874880/pfx/drive_c/users/steamuser/Documents/My Games/ArmaReforger/addons".source =
         config.lib.file.mkOutOfStoreSymlink "/home/ty/.local/share/armaR/addons";
-      ".local/share/Steam/steamapps/compatdata/1874910/pfx/drive_c/users/steamuser/Documents/My Games/ArmaReforgerWorkbench/addons".source =
-        config.lib.file.mkOutOfStoreSymlink "/home/ty/.local/share/armaR/addons";
+      # ".local/share/Steam/steamapps/compatdata/1874910/pfx/drive_c/users/steamuser/Documents/My Games/ArmaReforgerWorkbench/addons".source =
+      #   config.lib.file.mkOutOfStoreSymlink "/home/ty/.local/share/armaR/addons";
     };
   };
 }
