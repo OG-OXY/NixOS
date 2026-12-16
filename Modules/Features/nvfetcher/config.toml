@@ -1,0 +1,4 @@
+[dzlinux]
+src.github = "dawiisss/DzLinux"
+fetch.github = "dawiisss/DzLinux"
+fetch.github_release_file_regex = ".*\\.AppImage$"
