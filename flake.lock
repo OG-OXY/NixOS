@@ -184,6 +184,22 @@
         "type": "github"
       }
     },
+    "enfusion-tools": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1785881486,
+        "narHash": "sha256-qahzzxyeiKKSEP3a65OUdEbjTFmFsRvcWIaMhaCIg5Y=",
+        "owner": "landaire",
+        "repo": "enfusion_tools",
+        "rev": "bb325b0cfb0c69cd44bfaeb1f365ea6624469192",
+        "type": "github"
+      },
+      "original": {
+        "owner": "landaire",
+        "repo": "enfusion_tools",
+        "type": "github"
+      }
+    },
     "evil-stripped": {
       "flake": false,
       "locked": {
@@ -864,6 +880,7 @@
         "chaotic": "chaotic",
         "doom": "doom",
         "emacs-overlay": "emacs-overlay_2",
+        "enfusion-tools": "enfusion-tools",
         "evil-stripped": "evil-stripped",
         "flake-parts": "flake-parts",
         "helix-mode": "helix-mode",

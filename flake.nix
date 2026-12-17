@@ -64,6 +64,10 @@
       flake = false;
     };
     ##
+    enfusion-tools = {
+      url = "github:landaire/enfusion_tools";
+      flake = false;
+    };
     nu_scripts = {
       url = "github:nushell/nu_scripts";
       flake = false;
@@ -76,17 +80,3 @@
   
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./Modules);
 }
-# Disabled
-# nvf.url = "path:./Flakes/NVF";
-#stylix = {
-#  url = "github:nix-community/stylix";
-#  inputs.nixpkgs.follows = "nixpkgs";
-#};
-# helix = {
-#   url = "github:mattwparas/helix";
-#   inputs.nixpkgs.follows = "nixpkgs";
-# };
-# steel = {
-#   url = "github:mattwparas/steel";
-#   inputs.nixpkgs.follows = "nixpkgs";
-# };

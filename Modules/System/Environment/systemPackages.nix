@@ -8,8 +8,8 @@
     environment.systemPackages = let
       Cuda = pkgs.cudaPackages_12_6;
       Kde = pkgs.kdePackages;
-      # py3 = pkgs.python313Packages;
       Gst = pkgs.gst_all_1;
+      Gimp = pkgs.gimp-with-plugins;
       Heroic = pkgs.heroic.override {
         extraPkgs = pkgs: [
           pkgs.gamemode
@@ -126,6 +126,11 @@
       pkgs.imv
       pkgs.mpd
       pkgs.playerctl
+
+      # Graphics Design
+      Gimp
+      pkgs.blender
+      pkgs.davinci-resolve-studio
     
       # Screen & Capture Utilities
       pkgs.obs-cmd
@@ -133,7 +138,7 @@
       pkgs.slurp
       pkgs.wl-screenrec
       Gsr
-    
+
       # Format Processing, Metadata & Encoding Core
       pkgs.ffmpeg_6-full
       pkgs.imagemagick
@@ -143,7 +148,7 @@
       pkgs.resvg
       pkgs.pandoc
     
-      # GStreamer Engine & Plugin Suite
+      # GStreamer Engine & Plugins
       Gst.gstreamer
       Gst.gst-plugins-base
       Gst.gst-plugins-good
