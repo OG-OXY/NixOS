@@ -77,12 +77,12 @@
       "helix/config.toml".source = config.lib.file.mkOutOfStoreSymlink ./config.toml;
       "helix/languages.toml".source = config.lib.file.mkOutOfStoreSymlink ./languages.toml;
       "helix/themes/base16_custom.toml".source = config.lib.file.mkOutOfStoreSymlink ./theme.toml;
-      "helix/init.scm".source = config.lib.file.mkOutOfStoreSymlink ./steel/init.scm;
-      "helix/helix.scm".source = config.lib.file.mkOutOfStoreSymlink ./steel/helix.scm;
+      "helix/init.scm".source = config.lib.file.mkOutOfStoreSymlink ./init.scm;
+      "helix/helix.scm".source = config.lib.file.mkOutOfStoreSymlink ./helix.scm;
       "efm-langserver/config.yaml".source = config.lib.file.mkOutOfStoreSymlink ./efm-langserver.yaml;
     };
     home.file = {
-      ".local/share/steel/cogs".source = config.lib.file.mkOutOfStoreSymlink ./steel;
+      ".local/share/steel/cogs".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/helix/cogs";
     };
   };
 }

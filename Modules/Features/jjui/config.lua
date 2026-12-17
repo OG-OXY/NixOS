@@ -1,7 +1,9 @@
+---@diagnostic disable: lowercase-global
+
 local master_nix_dir = "/home/ty/NixOS"
 
 ---@param config any
-function Setup(config)
+function setup(config)
   -- External tools (inline key + scope skips separate config.bind calls)
   config.action("open-helix", function()
     exec_shell("hx")
