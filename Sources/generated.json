@@ -1,0 +1,23 @@
+{
+    "dzlinux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "dzlinux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "dawiisss",
+            "repo": "DzLinux",
+            "rev": "v2.1.5",
+            "sha256": "sha256-TXlKp/+TScB8OVlwvnBxC+NisvEmkDWAUIHxp7Tw6tQ=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "v2.1.5"
+    }
+}

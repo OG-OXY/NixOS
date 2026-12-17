@@ -6,11 +6,11 @@
   let
     dzlinux = pkgs.appimageTools.wrapType2 {
       pname = "dzlinux";
-      version = "2.1.4";
+      version = "2.1.5";
 
       src = pkgs.fetchurl {
-        url = "https://github.com/dawiisss/DzLinux/releases/download/v2.1.4/DzLinux-2.1.4.AppImage";
-        hash = "sha256-Uypid5M9qZgmCcxUeA3M5VxhpCXpWrzeGnqEhbwBel4=";       
+        url = "https://github.com/dawiisss/DzLinux/releases/download/v2.1.5/DzLinux-2.1.5.AppImage";
+        hash = "sha256-zj//ickGzIVVeZOiCBGMFI/0MFAA7WGtFAaiP58V6XI=";       
       };
 
       extraPkgs = p: with p; [
