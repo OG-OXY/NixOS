@@ -1,9 +1,10 @@
 // ~/.config/niri/config.kdl
 
 spawn-at-startup "uwsm" "finalize"
-spawn-at-startup "ghostty" "-e" "herdr"
-spawn-at-startup "zen-beta"
-spawn-at-startup "vesktop"
+spawn-at-startup "uwsm" "app" "--" "ghostty" "-e" "herdr"
+spawn-at-startup "uwsm" "app" "--" "zen-beta"
+spawn-at-startup "uwsm" "app" "--" "doom-emacs"
+spawn-at-startup "uwsm" "app" "--" "vesktop"
 // spawn-at-startup "obsidian"
 
 // Already Set In ==> sessionVariables, Redundant?

@@ -41,6 +41,7 @@
   {
     environment.systemPackages = [ doom ];
     systemd.user.services.doom = {
+      enable = false;
       description = "Doom Emacs Daemon";
       documentation = [ "info:emacs" "man:emacs(1)" "https://gnu.org/software/emacs/" ];
       wantedBy = [ "default.target" ];

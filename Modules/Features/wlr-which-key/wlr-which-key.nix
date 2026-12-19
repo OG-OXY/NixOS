@@ -14,17 +14,17 @@
         warp = [
           {
             key = "d";
-            desc = "Run (Normal Mode)";
+            desc = "Warpd";
             cmd = "uwsm app -- warpd  --normal";
           }
           {
             key = "h";
-            desc = "Hint Mode";
+            desc = "Hint";
             cmd = "uwsm app -- warpd --hint";
           }
           {
             key = "q";
-            desc = "Quadrant Mode";
+            desc = "Quadrant";
             cmd = "uwsm app -- warpd --grid";
           }
         ];
@@ -50,14 +50,9 @@
             cmd = "uwsm app -- zen-beta";
           }
           {
-            key = "d";
-            desc = "Doom";
-            cmd = "uwsm app -- emacsclient -s doom -c";
-          }
-          {
-            key = "e";
-            desc = "Emacs";
-            cmd = "uwsm app -- emacsclient -s emacs -c";
+          key = "d";
+          desc = "Doom";
+          cmd = "uwsm app -- doom-emacs";
           }
           {
             key = "s";
@@ -94,3 +89,13 @@
     };
   };
 }
+# {
+# key = "d";
+# desc = "Doom";
+# cmd = "uwsm app -- emacsclient -s doom -c";
+# }
+# {
+# key = "e";
+# desc = "Emacs";
+# cmd = "uwsm app -- emacsclient -s emacs -c";
+# }
