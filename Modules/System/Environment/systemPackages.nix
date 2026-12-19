@@ -5,6 +5,10 @@
 {
   flake.nixosModules.systemPackages = { pkgs, ... }:
   {
+    programs.appimage = {
+      enable = true;
+      binfmt = true;
+    };
     environment.systemPackages = let
       Cuda = pkgs.cudaPackages_12_6;
       Kde = pkgs.kdePackages;
@@ -109,7 +113,6 @@
       pkgs.umu-launcher
       pkgs.winePackages.stagingFull
       pkgs.winetricks
-      pkgs.appimage-run
       pkgs.steam-run
       pkgs.steam-tui
       pkgs.steamcmd
