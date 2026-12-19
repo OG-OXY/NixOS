@@ -123,9 +123,6 @@
           "exec"
           "noatime"
           "nodiratime"
-          "x-systemd.automount"
-          "x-systemd.device-timeout=30s"
-          "x-systemd.before=display-manager.service"
         ];
       };
       "/home/ty/HDD/Storage" = {
@@ -138,9 +135,6 @@
           "exec"
           "noatime"
           "nodiratime"
-          "x-systemd.automount"
-          "x-systemd.device-timeout=30s"
-          "x-systemd.before=display-manager.service"
         ];
       };
       "/home/ty/HDD/Pictures/Backup" = {
@@ -153,9 +147,6 @@
           "exec"
           "noatime"
           "nodiratime"
-          "x-systemd.automount"
-          "x-systemd.device-timeout=30s"
-          "x-systemd.before=display-manager.service"
         ];
       };
     };
