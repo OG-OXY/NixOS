@@ -133,7 +133,6 @@
       # Graphics Design
       Gimp
       pkgs.blender
-      pkgs.davinci-resolve-studio
     
       # Screen & Capture Utilities
       pkgs.obs-cmd

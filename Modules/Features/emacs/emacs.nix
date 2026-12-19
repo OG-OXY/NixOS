@@ -55,6 +55,7 @@
     };
     # Launch the isolated tinkering service
     systemd.user.services.emacs = {
+      enable = false;
       description = "Emacs PGTK Daemon";
       documentation = [ "info:emacs" "man:emacs(1)" "https://gnu.org/software/emacs/" ];
       wantedBy = [ "default.target" ];

@@ -148,6 +148,7 @@
         dfbv = "df -h | grep /boot"; # Verbose Storage Analysis on /boot;
         dfmv = "df -h | grep /mnt"; # Verbose Storage Analysis on /;
         pcig = "lspci | grep \'|\'";
+        doom = "doom-emacs";
         ds = "systemctl --user restart doom";        
         es = "systemctl --user restart emacs";
         dt = "${pkgs.emacs-pgtk}/bin/emacsclient -s doom -t";
