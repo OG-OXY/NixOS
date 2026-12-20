@@ -12,6 +12,7 @@
     environment.systemPackages = let
       Cuda = pkgs.cudaPackages_12_6;
       Kde = pkgs.kdePackages;
+      Kdenlive = Kde.kdenlive;
       Gst = pkgs.gst_all_1;
       Gimp = pkgs.gimp-with-plugins;
       Heroic = pkgs.heroic.override {
@@ -64,6 +65,7 @@
       Kde.qtdeclarative
       Kde.qtsvg
       Kde.qt5compat
+      Kde.breeze
     
       # ============================================================================
       # 2. SYSTEM MANAGEMENT & NIX FLAKE TOOLING
@@ -124,11 +126,22 @@
       # ============================================================================
       # 6. MEDIA PLAYBACK, CAPTURE, RECORDING & EDITING
       # ============================================================================
-      # Higher-Level GUI & CLI Players
+      # GUI & CLI Players
       pkgs.mpv
       pkgs.imv
       pkgs.mpd
       pkgs.playerctl
+
+      # Video
+      Kdenlive
+      pkgs.frei0r
+      pkgs.ladspaPlugins
+      pkgs.rnnoise-plugin
+
+      # Audio
+      pkgs.audacity
+      pkgs.ardour
+      pkgs.whisper-cpp
 
       # Graphics Design
       Gimp
@@ -148,7 +161,7 @@
       pkgs.v4l-utils
       pkgs.exiftool
       pkgs.resvg
-      pkgs.pandoc
+      pkgs.mediainfo
     
       # GStreamer Engine & Plugins
       Gst.gstreamer
@@ -236,6 +249,7 @@
       pkgs.wl-clipboard
       pkgs.cliphist
       pkgs.wtype
+      pkgs.pandoc
       pkgs.rofi-rbw-wayland
       pkgs.rbw
       pkgs.w3m
@@ -252,6 +266,8 @@
       # ============================================================================
       # DISABLED PACKAGES (ORGANIZED BY SUBCATEGORY)
       # ============================================================================
+      # For Manually Editing Subtitle .srt Files with Python Scripts
+      # pkgs.python3Packages.srt
       # pkgs.sway
       # pkgs.delicious-sddm-theme
       # pkgs.nvimpager

@@ -28,10 +28,10 @@
                   mkdir -p $out/.license
 
                   cat <<'EOF' > $out/.license/blackmagic.lic
-LICENSE blackmagic davinciresolvestudio 999999 permanent uncounted
- hostid=ANY issuer=CGP customer=CGP issued=28-dec-2023
- akey=0000-0000-0000-0000 _ck=00 sig="00"
-EOF
+                    LICENSE blackmagic davinciresolvestudio 999999 permanent uncounted
+                    hostid=ANY issuer=CGP customer=CGP issued=28-dec-2023
+                    akey=0000-0000-0000-0000 _ck=00 sig="00"
+                    EOF
                   test -s $out/.license/blackmagic.lic
                 '';
               }

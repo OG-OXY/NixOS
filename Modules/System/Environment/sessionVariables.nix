@@ -3,22 +3,30 @@
 }:
 {
   flake.nixosModules.sessionVariables = { pkgs, ... }:
+  let
+    ladspaDirs = [
+      "${pkgs.rnnoise-plugin}/lib/ladspa"
+      "${pkgs.ladspaPlugins}/lib/ladspa"
+    ];
+  in
   {
     environment = {
       shells = [ 
         pkgs.fish
         pkgs.nushell
       ];
+      variables = {
+        EDITOR = "hx";
+        VISUAL = "hx";
+        LADSPA_PATH = builtins.concatStringsSep ":" ladspaDirs;
+        FREI0R_PATH = "${pkgs.frei0r}/lib/frei0r-1";
+      };
       sessionVariables = {
         # Wayland
         XDG_CURRENT_DESKTOP = "niri:GNOME";
         XDG_SESSION_TYPE = "wayland";
         NIXOS_OZONE_WL = "1";
         ELECTRON_OZONE_PLATFORM_HINT = "auto";
-
-        # Editor
-        EDITOR = "hx";
-        VISUAL = "hx";
 
         # Tool Backends
         GDK_BACKEND = "wayland,x11";
