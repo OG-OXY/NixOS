@@ -143,10 +143,15 @@
 ;; GUI + TUI Settings
 (when (display-graphic-p)
   (custom-set-faces!
-    '(org-level-1 :weight bold :height 1.5)
-    '(org-level-2 :weight bold :height 1.35)
-    '(org-level-3 :weight bold :height 1.2)
-    '(org-level-4 :weight bold :height 1.05)))
+    '(org-level-1 :inherit outline-1 :weight bold :height 1.5)
+    '(org-level-2 :inherit outline-2 :weight bold :height 1.35)
+    '(org-level-3 :inherit outline-3 :weight bold :height 1.2)
+    '(org-level-4 :inherit outline-4 :weight bold :height 1.05)
+    '(org-level-5 :inherit outline-5 :weight bold :height 1.00)
+    '(org-level-6 :inherit outline-6 :weight bold :height 1.00)
+    '(org-level-7 :inherit outline-7 :weight bold :height 1.00)
+    '(org-level-8 :inherit outline-8 :weight bold :height 1.00)
+    '(org-level-9 :inherit outline-9 :weight bold :height 1.00)))
 
 (after! image-roll
   (when (display-graphic-p)
