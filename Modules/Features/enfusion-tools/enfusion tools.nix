@@ -18,8 +18,9 @@
       };
 
       cargoBuildFlags = [ "-p" "enfusion_pak" ];
+      buildFeatures = [ "bin" ];
       doCheck = false;
-    };  
+    };
   in
   {
     environment.systemPackages = [ enfusion-pak ];
