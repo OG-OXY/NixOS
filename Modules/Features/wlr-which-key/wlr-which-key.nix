@@ -14,7 +14,7 @@
         warp = [
           {
             key = "d";
-            desc = "Warpd";
+            desc = "Run";
             cmd = "uwsm app -- warpd  --normal";
           }
           {

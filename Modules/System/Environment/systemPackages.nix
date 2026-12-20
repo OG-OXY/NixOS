@@ -111,7 +111,7 @@
       Bottles
       pkgs.lutris
       pkgs.umu-launcher
-      pkgs.winePackages.stagingFull
+      pkgs.wineWow64Packages.stagingFull
       pkgs.winetricks
       pkgs.steam-run
       pkgs.steam-tui

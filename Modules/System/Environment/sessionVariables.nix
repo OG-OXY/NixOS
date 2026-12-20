@@ -37,6 +37,9 @@
         __GL_SHADER_DISK_CACHE_SKIP_CLEANUP = "1";
         __GL_SHADER_DISK_CACHE_PATH = "$HOME/.cache/nvidia";
 
+        #Mesa
+        MESA_SHADER_CACHE_DIR = "$HOME/.cache/mesa";
+
         # Proton
         PROTON_NO_NTSYNC = "1";
         PROTON_ENABLE_NVAPI = "1";

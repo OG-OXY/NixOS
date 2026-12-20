@@ -2,50 +2,57 @@
  ...
 }:
 {
-  flake.nixosModules.xdg-data-dirs = { pkgs, ... }:
+  flake.nixosModules.xdg-data-dirs = { ... }:
   let
-    # Define your user name and HDD path for convenience
-    userName = "ty";
-    hddPath = "/home/${userName}/HDD";
-  
-    # Create a generated user-dirs.dirs file content or write it out
-    userDirsFile = pkgs.writeText "xdg-data-dirs.conf" ''
-      XDG_DOWNLOAD_DIR="${hddPath}/Downloads"
-      XDG_DOCUMENTS_DIR="${hddPath}/Documents"
-      XDG_PICTURES_DIR="${hddPath}/Pictures"
-      XDG_VIDEOS_DIR="${hddPath}/Videos"
-    '';
-    
-    # If you end up wanting desktop, music dirs in the future add these lines after videos above.
-    #XDG_MUSIC_DIR="${hddPath}/Music"
-    #XDG_DESKTOP_DIR="${hddPath}/Desktop"
+    hddPath = "/home/ty/HDD";
   in
   {
-    # 1. Systemd tmpfiles to handle both the .config file and the directory symlinks
-    systemd.tmpfiles.rules = [
-      # Ensure the .config directory exists for the user
-      "d /home/${userName}/.config 0755 ${userName} users -"
-
-      # Link the user-dirs.dirs file into place (L+ forces overwrite if it exists)
-      "L+ /home/${userName}/.config/user-dirs.dirs - - - - ${userDirsFile}"
-
-      # Symlink your main user directories from home straight to your 2TB HDD
-      "L+ /home/${userName}/Downloads - - - - ${hddPath}/Downloads"
-      "L+ /home/${userName}/Documents - - - - ${hddPath}/Documents"
-      "L+ /home/${userName}/Pictures  - - - - ${hddPath}/Pictures"
-      "L+ /home/${userName}/Videos    - - - - ${hddPath}/Videos"
-      #"L+ /home/${userName}/Music     - - - - ${hddPath}/Music"
-      #"L+ /home/${userName}/Desktop   - - - - ${hddPath}/Desktop"
-    ];
-
-    # 2. Ensure environment variables are set globally so apps know where they are
     environment.sessionVariables = {
+      XDG_CACHE_HOME = "$HOME/.cache";
+      XDG_CONFIG_HOME = "$HOME/.config";
+      XDG_DATA_HOME = "$HOME/.local/share";
+      XDG_STATE_HOME = "$HOME/.local/state";
+      XDG_DESKTOP_DIR = "$HOME/.local/share/applications";
+      XDG_PROJECTS_DIR = "$HOME/Develop";
       XDG_DOWNLOAD_DIR = "${hddPath}/Downloads";
       XDG_DOCUMENTS_DIR = "${hddPath}/Documents";
       XDG_PICTURES_DIR = "${hddPath}/Pictures";
       XDG_VIDEOS_DIR = "${hddPath}/Videos";
-      #XDG_MUSIC_DIR = "${hddPath}/Music";
-      #XDG_DESKTOP_DIR = "${hddPath}/Desktop";
+      XDG_MUSIC_DIR = "${hddPath}/Music";
+      XDG_PUBLICSHARE_DIR = "${hddPath}/Public";
+      XDG_TEMPLATES_DIR = "$HOME/.local/share/Templates";
     };
   };
+  flake.homeModules.xdg-data-dirs = { config, ... }:
+  let
+    home = "${config.home.homeDirectory}";
+    hddPath = "/home/ty/HDD";
+    dirs = [ "Downloads" "Documents" "Pictures" "Videos" ];
+  in
+  {
+    xdg = {
+      cacheHome = "${config.home.homeDirectory}/.cache";
+      stateHome = "${config.home.homeDirectory}/.local/state";
+      dataHome = "${config.home.homeDirectory}/.local/share";
+      userDirs = {
+        enable = true;
+        createDirectories = false;
+        desktop = "${home}/.local/share/applications";
+        projects = "${home}/Develop";
+        download = "${hddPath}/Downloads";
+        documents = "${hddPath}/Documents";
+        pictures = "${hddPath}/Pictures";
+        videos = "${hddPath}/Videos";
+        music = "${hddPath}/Music";
+        publicShare = "${hddPath}/Public";
+        templates = "${home}/.local/share/Templates";
+      };
+    };
+    home.file = builtins.listToAttrs (map (d: {
+      name = d;
+      value = {
+        source = config.lib.file.mkOutOfStoreSymlink "${hddPath}/${d}";
+      };
+    }) dirs);
+   };
 }
