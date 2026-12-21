@@ -23,9 +23,9 @@ disabled = true
 format = "[$duration]($style) "
 
 [nix_shell]
-symbol = " "
+symbol = ""
 style = "bold blue"
-format = "[$symbolDevShell]($style) "
+format = "[$symbol DevShell]($style) "
 disabled = false
 
 [os]
