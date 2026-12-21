@@ -2,8 +2,8 @@ format = '[Ty](bold green)[@](bold red)[NixOS](bold blue)[:](bold red)$directory
 
 right_format = "$os$shell$cmd_duration$jobs$memory_usage$status"
 
-scan_timeout = 0
-command_timeout = 99999999
+scan_timeout = 500
+command_timeout = 5000
 add_newline = false
 
 [character]
@@ -63,6 +63,7 @@ disabled = false
 when = "jj-starship detect"
 shell = [ "jj-starship" ]
 format = "$output "
+ignore_timeout = true
 
 [shell]
 disabled = false
