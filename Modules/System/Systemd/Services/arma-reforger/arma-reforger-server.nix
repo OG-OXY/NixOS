@@ -37,9 +37,14 @@
       cd "${srvDir}"
       exec /run/current-system/sw/bin/steam-run "$bin" "$@"
     '';
+
+    arsync-py = pkgs.writers.writePython3Bin "arsync-py" {
+      flakeIgnore = [ "E501" ];
+    } (builtins.readFile ../../../Bin/python/arsync.py);
   in
   {
     environment.systemPackages = [
+      arsync-py
       armaServerShim
     ];
 

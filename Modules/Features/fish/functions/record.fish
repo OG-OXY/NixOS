@@ -1,4 +1,4 @@
-function record --description Dynamicaly get display connector DP-* and set it to output in gpu-screen-recorder
+function record --description 'Dynamicaly get display connector DP-* and set it to output in gpu-screen-recorder'
     set -l rog_connector ""
     for d in /sys/class/drm/card*-*
         if test -f "$d/status" -a (cat "$d/status") = connected
