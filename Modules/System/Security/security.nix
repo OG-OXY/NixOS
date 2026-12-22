@@ -34,7 +34,7 @@
       pam.services = {
         login = {
           enableKwallet = false;
-          #enableGnomeKeyring = false;
+          enableGnomeKeyring = true;
         };
       };
     };

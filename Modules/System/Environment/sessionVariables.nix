@@ -49,8 +49,8 @@
         MESA_SHADER_CACHE_DIR = "$HOME/.cache/mesa";
 
         # Proton
-        PROTON_NO_NTSYNC = "1";
         PROTON_ENABLE_NVAPI = "1";
+        PROTON_NO_NTSYNC = "1";
         STEAM_EXTRA_COMPAT_TOOLS_PATHS = "$HOME/.steam/root/compatibilitytools.d";
 
         # DXVK DX8-11 Vulkan Translation Layer (DirectX 8-11)
