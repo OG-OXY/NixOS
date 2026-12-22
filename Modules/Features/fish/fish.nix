@@ -11,6 +11,10 @@
     programs.fish = {
       enable = true;
       functions = {
+        fish_user_key_bindings = {
+          description = "User defined keybindings";
+          body = fnBody ./.fish/fish_user_key_bindings.fish;
+        };
         jor = { 
           description = "Fuzzy select a past operation to RESTORE working copy state";
           body = ''
@@ -298,7 +302,7 @@
     #   pkgs.writers.writeFishBin name (builtins.readFile path);
     arsyncPy = pkgs.writers.writePython3Bin "arsync-sync" {
       flakeIgnore = [ "E501" ];
-    } (builtins.readFile ./.fish/arsync.py);
+    } (builtins.readFile ./.py/arsync.py);
 
     arsyncFish = pkgs.writers.writeFishBin "arsync" (
       builtins.replaceStrings
