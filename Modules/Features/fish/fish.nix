@@ -2,7 +2,7 @@
   ...
 }:
 {
-  flake.homeModules.fish = { pkgs, config,  lib, ... }:
+  flake.homeModules.fish = { pkgs, config, ... }:
   let
     # fnBody = path: builtins.readFile path;
   in
@@ -10,20 +10,6 @@
     programs.fish = {
       enable = true;
       functions = {
-        jor = { 
-          description = "Fuzzy select a past operation to RESTORE working copy state";
-          body = ''
-            jj status > /dev/null 2>&1
-            jj op log --no-graph --template 'if(!description.starts_with("args: jj log"), id.short() ++ "\t" ++ user ++ "\t" ++ time.start().ago() ++ "\t" ++ description ++ "\n")' -n 100 | fzf --delimiter="\t" --with-nth=2.. --preview 'jj diff --git --at-op {1}' --preview-window=right:50% --bind 'enter:execute(read -p "echo -e \"\nRestore operation {1}? [y/N] \"" -l confirm; if test "$confirm" = "y" -o "$confirm" = "Y"; echo -e "\n[Restoring operation {1}...]"; jj op restore {1}; else; echo -e "\n[Aborted restoration for {1}]"; end)+accept'
-          '';
-        };
-        jol = {
-          description = "Browse jj operation log history with live diff preview";
-          body = ''
-            jj status > /dev/null 2>&1
-            jj op log --no-graph --template 'if(!description.starts_with("args: jj log"), id.short() ++ "\t" ++ user ++ "\t" ++ time.start().ago() ++ "\t" ++ description ++ "\n")' -n 100 | fzf --delimiter="\t" --with-nth=2.. --preview 'jj diff --git --at-op {1}' --preview-window=right:50%
-          '';
-        };
         gemmy = {
           description = "Gemini-Flash API_KEY Rotation Script (unlimited gemmy flash!)";
           body = ''
@@ -186,43 +172,31 @@
         }
       ];
     };
+
     xdg.configFile = {
       "fish/completions/arserver.fish".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/fish/completions/arserver.fish";
       "fish/completions/arsync.fish".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/fish/completions/arsync.fish";
       "fish/completions/ars.fish".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/fish/completions/ars.fish";
-      "fish/conf.d/99_fish_init.fish".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/fish/conf.d/00_fish_init.fish";
+      "fish/conf.d/99_fish_init.fish".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/fish/conf.d/99_fish_init.fish";
       "fish/functions/fish_user_key_bindings.fish".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/fish/functions/fish_user_key_bindings.fish";
+      "fish/functions/jol.fish".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/fish/functions/jol.fish";
+      "fish/functions/jor.fish".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/fish/functions/jor.fish";
+      "fish/functions/jj_diff.fish".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/fish/functions/jj_diff.fish";
+      "fish/functions/cpcmdln.fish".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/fish/functions/cpcmdln.fish";
       "fish/functions/makeorg.fish".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/fish/functions/makeorg.fish";
       "fish/functions/record.fish".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/fish/functions/record.fish";
     };
   };
   flake.nixosModules.fish = { pkgs, ... }:
   let
-    # fishBin = name: path:
-    #   pkgs.writers.writeFishBin name (builtins.readFile path);
-    arsyncPy = pkgs.writers.writePython3Bin "arsync-sync" {
-      flakeIgnore = [ "E501" ];
-    } (builtins.readFile ./.py/arsync.py);
-
-    arsyncFish = pkgs.writers.writeFishBin "arsync" (
-      builtins.replaceStrings
-        [ "exec arsync-sync" ]
-        [ "exec ${arsyncPy}/bin/arsync-sync" ]
-        (builtins.readFile ./functions/arsync.fish)
-    );
-
-    arserverFish = pkgs.writers.writeFishBin "arserver" (
-      builtins.readFile ./functions/arserver.fish
-    );
+    fishBin = name: path:
+      pkgs.writers.writeFishBin name (builtins.readFile path);
   in
   {
     programs.fish.enable = true;
     environment.systemPackages = [
-      arsyncPy
-      arsyncFish
-      arserverFish
-      # (fishBin "arsync" ./functions/arsync.fish)
-      # (fishBin "arserver" ./functions/arserver.fish)
+      (fishBin "arsync" ../../System/Bin/fish/arsync.fish)
+      (fishBin "arserver" ../../System/Bin/fish/arserver.fish)
     ];
   };
 }

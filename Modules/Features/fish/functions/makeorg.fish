@@ -1,4 +1,4 @@
-function makeorg --description Convert all files in PWD from Markdown to Org
+function makeorg --description 'Convert all files in PWD from Markdown to Org'
     set -l md_files *.md
     if test "$md_files" = "*.md"
         echo "No markdown files found."
