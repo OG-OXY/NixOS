@@ -15,17 +15,17 @@
           {
             key = "d";
             desc = "Run";
-            cmd = "uwsm app -- warpd  --normal";
+            cmd = "uwsmapp warpd  --normal";
           }
           {
             key = "h";
             desc = "Hint";
-            cmd = "uwsm app -- warpd --hint";
+            cmd = "uwsmapp warpd --hint";
           }
           {
             key = "q";
             desc = "Quadrant";
-            cmd = "uwsm app -- warpd --grid";
+            cmd = "uwsmapp warpd --grid";
           }
         ];
         apps = [
@@ -37,52 +37,57 @@
           {
             key = "h";
             desc = "Herdr";
-            cmd = "uwsm app -- ghostty -e herdr";
+            cmd = "uwsmapp herdr";
           }
           {
             key = "g";
             desc = "Ghostty";
-            cmd = "uwsm app -- ghostty";
+            cmd = "uwsmapp ghostty";
           }
           {
             key = "z";
             desc = "Zen";
-            cmd = "uwsm app -- zen-beta";
+            cmd = "uwsmapp zen";
           }
           {
-          key = "d";
-          desc = "Doom";
-          cmd = "uwsm app -- doom-emacs";
+            key = "d";
+            desc = "Doom";
+            cmd = "uwsmapp doom";
+          }
+          {
+            key = "e";
+            desc = "Emacs";
+            cmd = "uwsmapp emacs";
           }
           {
             key = "s";
             desc = "Steam";
-            cmd = "uwsm app -- steam";
+            cmd = "uwsmapp steam";
           }
           {
             key = "u";
             desc = "Lutris";
-            cmd = "uwsm app -- lutris";
+            cmd = "uwsmapp lutris";
           }
           {
             key = "v";
             desc = "Vesktop";
-            cmd = "uwsm app -- vesktop";
+            cmd = "uwsmapp vesktop";
           }
           {
             key = "o";
             desc = "OBS";
-            cmd = "uwsm app -- obs";
+            cmd = "uwsmapp obs";
           }
           {
             key = "x";
             desc = "EasyEffects";
-            cmd = "uwsm app -- easyeffects";
+            cmd = "uwsmapp easyeffects";
           }
           {
             key = "b";
             desc = "Bitwarden";
-            cmd = "uwsm app -- bitwarden";
+            cmd = "uwsmapp bitwarden";
           }
         ];
       };

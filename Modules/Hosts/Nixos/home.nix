@@ -14,8 +14,8 @@
         VISUAL = "hx";
       };
       activation = {
-        deprecatedNix = ''
-          rm -f $HOME/.nix-profile $HOME/.steampath
+        deprecatedNix = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+          rm -rf $HOME/.nix-profile $HOME/.steampath
         '';
         garbageCollect = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
           ${pkgs.findutils}/bin/find "$HOME" \

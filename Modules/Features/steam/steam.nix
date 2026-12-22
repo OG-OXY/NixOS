@@ -40,8 +40,18 @@
           LIBVA_DRIVER_NAME = "nvidia";
           GBM_BACKEND = "nvidia-drm";
           NVD_BACKEND = "direct";
+          EGL_ALLOW_UNSUPPORTED_EXTENSIONS = "1";
+          __GL_SHADER_DISK_CACHE = "1";
+          __GL_SHADER_DISK_CACHE_SKIP_CLEANUP = "1";
+          __GL_SHADER_DISK_CACHE_PATH = "$HOME/.cache/nvidia";
+          MESA_SHADER_CACHE_DIR = "$HOME/.cache/mesa";
           PROTON_ENABLE_NVAPI = "1";
+          PROTON_NO_NTSYNC = "1";
           DXVK_FILTER_DEVICE_NAME = "NVIDIA GeForce GTX 1070";
+          DXVK_STATE_CACHE_PATH = "$HOME/.cache/dxvk";
+          DXVK_SHADER_CACHE_PATH = "$HOME/.cache/dxvk";
+          VKD3D_CONFIG = "no_upload_hvv";
+          VKD3D_SHADER_CACHE_PATH = "$HOME/.cache/vkd3d";
           STEAM_EXTRA_COMPAT_TOOLS_PATHS = "$HOME/.steam/root/compatibilitytools.d";
         };
         steamArgs = [

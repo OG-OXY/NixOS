@@ -39,7 +39,7 @@
   (dashboard-set-navigator-icons t)
   (dashboard-banner-logo-title "E M A C S")
   (dashboard-startup-banner
-   (expand-file-name "etc/banners/bcc.txt" user-emacs-directory))
+   (expand-file-name "banners/bcc.txt" no-littering-etc-directory))
   (dashboard-page-separator "\n\n")
   (dashboard-center-content t)         ;; Centers the layout nicely
   (dashboard-items '((recents   . 5)

@@ -44,10 +44,10 @@
             obs.obs-vaapi # Hardware encoding support (AMD/Intel)
           ];
       };
-      ydotool.enable = true;
       nix-index-database.comma.enable = true;
       gpu-screen-recorder.enable = true;
       virt-manager.enable = true;
+      # ydotool.enable = true;
       nano.enable = false;
     };
 

@@ -20,6 +20,8 @@
   };
   flake.homeModules.niri = { config, ... }:
   {
-    xdg.configFile."niri/config.kdl".source = config.lib.file.mkOutOfStoreSymlink ./config.kdl;
+    xdg.configFile = {
+      "niri/config.kdl".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/niri/config.kdl";      
+    };
   };
 }
