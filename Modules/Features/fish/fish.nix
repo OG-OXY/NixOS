@@ -2,19 +2,14 @@
   ...
 }:
 {
-  flake.homeModules.fish = { pkgs, ... }:
+  flake.homeModules.fish = { pkgs, config,  lib, ... }:
   let
-    fnBody = path: builtins.readFile path;
-    cfgDir = "/home/ty/.local/share/armaR/configs";
+    # fnBody = path: builtins.readFile path;
   in
   {
     programs.fish = {
       enable = true;
       functions = {
-        fish_user_key_bindings = {
-          description = "User defined keybindings";
-          body = fnBody ./.fish/fish_user_key_bindings.fish;
-        };
         jor = { 
           description = "Fuzzy select a past operation to RESTORE working copy state";
           body = ''
@@ -55,14 +50,6 @@
             end
           '';
         };
-        makeorg = {
-          description = "Convert all files in PWD from Markdown to Org";
-          body = fnBody ./.fish/makeorg.fish;
-        };
-        record = {
-          description = "Dynamicaly Get Display Connector DP-* and Set Output In gpu-screen-recorder to $rog_connector";
-          body = fnBody ./.fish/record.fish;
-        };
         obs-switch-scene = {
           description = "Toggle Function for 'obs-cmd'";
           body = ''
@@ -95,9 +82,6 @@
             end
           '';
         };
-      };
-
-      shellAliases = {
       };
 
       shellAbbrs = {
@@ -166,81 +150,6 @@
         steamrun = "gamescope --backend wayland -w 1280 -h 720 -W 1920 -H 1080 -r 240 -f -e --force-grab-cursor -- steam";
       };
 
-      shellInit = ''
-        set -g fish_color_command ffaa22 # your preferred fiery orange/yellow
-        set -g fish_color_param 2255ff  # your preferred deep blue
-        
-        # High-contrast custom palette for the rest
-        set -g fish_color_normal ffaa22 #e0e0e0           # Clean bright foreground
-        set -g fish_color_quote ff6655            # Fiery red-orange for strings
-        set -g fish_color_redirection 00e5ff      # Bright Niri cyan for IO redirects
-        set -g fish_color_end ff79c6              # Hot pink/magenta for end separators
-        set -g fish_color_error ff4433            # Bright red for errors
-        set -g fish_color_comment 555555          # Deep gray for comments
-        set -g fish_color_match --background=2255ff # Deep blue background for matched text
-        set -g fish_color_selection white --bold --background=555555
-        set -g fish_color_search_match bryellow --background=555555
-        set -g fish_color_operator cc33ff         # Magenta for operators
-        set -g fish_color_escape ffcc44           # Bright orange-yellow for escapes
-        set -g fish_color_autosuggestion 555555   # Subtle dark gray for autosuggestions
-        set -g fish_color_cwd 55ff77              # Vibrant green for working directory
-        set -g fish_color_cwd_root ff4433         # Warning red for root cwd
-        set -g fish_color_user brgreen            # Bright green for user
-        set -g fish_color_host normal             # Default for host
-        set -g fish_color_status ff4433           # Red status indicator
-        set -g fish_color_valid_path --underline  # Underlined valid paths
-        
-        # Pager menus
-        set -g fish_pager_color_prefix white --bold
-        set -g fish_pager_color_completion normal
-        set -g fish_pager_color_description ffcc44 --dim
-        set -g fish_pager_color_progress brwhite --background=00e5ff
-      '';
-
-      interactiveShellInit = ''
-        set -g fish_handle_reflow 1
-        set -U fish_ambiguous_width 1
-        set -U fish_emoji_width 1
-        set -gx STARSHIP_SHELL "fish"
-        set -g fish_greeting "Welcome to NixOS!"
-
-        function __devenv_auto_greeting --on-event fish_prompt
-            if set -q SHOW_PROJECT_GREETING
-                set -e SHOW_PROJECT_GREETING
-                
-                switch "$PWD"
-                    case "*/Develop/C*"
-                        echo "⚡ C/C++ Development Environment Active"
-                        gcc --version | head -n 1
-                        cmake --version | head -n 1
-                    case "*/Develop/Rust*"
-                        echo "🦀 Rust Development Environment Active"
-                        rustc --version
-                    case "*/Develop/Web*"
-                        echo "🌐 Web Development Environment Active"
-                        node --version
-                    case "*/Develop/QMK*"
-                        echo "  QMK Firmware Environment Active"
-                        qmk --version
-                    case '*'
-                        echo "❄  Devenv Environment Active"
-                end
-            end
-        end
-
-        if test "$USER" = "root"
-            ${pkgs.fastfetch}/bin/fastfetch 2>/dev/null
-            set -gx ATUIN_CONFIG_DIR "/root/.config/atuin"
-        else
-            set -gx ATUIN_CONFIG_DIR "$HOME/.config/atuin"
-            ${pkgs.fastfetch}/bin/fastfetch
-        end
-
-        if type -q devenv
-            devenv hook fish | source
-        end
-      '';
-
       plugins =
       let
         fish = pkgs.fishPlugins;
@@ -262,7 +171,7 @@
           src = pkgs.fetchFromGitHub {
             owner = "gazorby";
             repo = "fish-abbreviation-tips";
-            rev = "v0.7.0";
+            rev = "master";
             sha256 = "sha256-F1t81VliD+v6WEWqj1c1ehFBXzqLyumx5vV46s/FZRU=";
           };
         }
@@ -278,22 +187,13 @@
       ];
     };
     xdg.configFile = {
-      "fish/completions/arserver.fish".text = ''
-        complete -c arserver -f -a '(basename -s .json "${cfgDir}"/*.json 2>/dev/null)'
-        complete -c arserver -l no-update -d 'Skip steamcmd app_update'
-        complete -c arserver -l dry-sync -d 'Preview mod sync without moving files'
-      '';
-      "fish/completions/arsync.fish".text = ''
-        complete -c arsync -f -a '(basename -s .json "${cfgDir}"/*.json 2>/dev/null)'
-        complete -c arsync -l dry-run -d 'Preview mod sync without moving files'
-        complete -c arsync -s h -l help -d 'Show usage'
-      '';
-      "fish/completions/ars.fish".text = ''
-        complete -c ars -f
-        complete -c ars -n '__fish_is_first_arg' -a '(basename -s .json "${cfgDir}"/*.json 2>/dev/null)' -d 'Server config'
-        complete -c ars -n 'not __fish_is_first_arg' -l no-block -d 'Do not wait for operation to finish'
-        complete -c ars -n 'not __fish_is_first_arg' -l runtime -d 'Stop/start until next reboot'
-      '';
+      "fish/completions/arserver.fish".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/fish/completions/arserver.fish";
+      "fish/completions/arsync.fish".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/fish/completions/arsync.fish";
+      "fish/completions/ars.fish".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/fish/completions/ars.fish";
+      "fish/conf.d/99_fish_init.fish".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/fish/conf.d/00_fish_init.fish";
+      "fish/functions/fish_user_key_bindings.fish".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/fish/functions/fish_user_key_bindings.fish";
+      "fish/functions/makeorg.fish".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/fish/functions/makeorg.fish";
+      "fish/functions/record.fish".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/fish/functions/record.fish";
     };
   };
   flake.nixosModules.fish = { pkgs, ... }:
@@ -308,11 +208,11 @@
       builtins.replaceStrings
         [ "exec arsync-sync" ]
         [ "exec ${arsyncPy}/bin/arsync-sync" ]
-        (builtins.readFile ./.fish/arsync.fish)
+        (builtins.readFile ./functions/arsync.fish)
     );
 
     arserverFish = pkgs.writers.writeFishBin "arserver" (
-      builtins.readFile ./.fish/arserver.fish
+      builtins.readFile ./functions/arserver.fish
     );
   in
   {
@@ -321,8 +221,8 @@
       arsyncPy
       arsyncFish
       arserverFish
-      # (fishBin "arsync" ./.fish/arsync.fish)
-      # (fishBin "arserver" ./.fish/arserver.fish)
+      # (fishBin "arsync" ./functions/arsync.fish)
+      # (fishBin "arserver" ./functions/arserver.fish)
     ];
   };
 }
