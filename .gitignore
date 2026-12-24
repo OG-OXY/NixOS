@@ -1,0 +1,22 @@
+# Build outputs
+/result
+/result-*
+/.direnv/
+
+# Recreated backup and runtime state
+*.bak
+*.log
+*.tmp
+*~
+
+# Emacs runtime state
+/Modules/Features/emacs/emacs.d/var/
+/Modules/Features/emacs/emacs.d/elpa/
+/Modules/Features/emacs/emacs.d/eln-cache/
+/Modules/Features/emacs/emacs.d/transient/
+/Modules/Features/emacs/emacs.d/straight/
+
+# Doom runtime state
+/Modules/Features/doom/doom.d/.cache/
+/Modules/Features/doom/doom.d/.local/
+/Modules/Features/doom/doom.d/var/
