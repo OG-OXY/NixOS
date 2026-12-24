@@ -9,6 +9,7 @@
         auto-optimise-store = true;
         download-buffer-size = 536870912;
         max-substitution-jobs = 128;
+        use-xdg-base-directories = true;
         trusted-users = [ "root" "ty" "@wheel" ];
         experimental-features = [ "nix-command" "flakes" ];
         substituters = [
@@ -30,6 +31,7 @@
         dates = "daily";
         options = "--delete-older-than 3d";
       };
+      channel.enable = false;
     };
   };
 }

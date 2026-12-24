@@ -56,4 +56,4 @@ end
 
 mkdir -p "$nvme_addons" "$hdd_archive"
 
-exec arsync-sync "$cfg_path" "$nvme_addons" "$hdd_archive" "$dry_run"
+exec arsync-py "$cfg_path" "$nvme_addons" "$hdd_archive" "$dry_run"

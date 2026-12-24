@@ -74,12 +74,12 @@
   flake.homeModules.helix = { config, ... }:
   {
     xdg.configFile = {
-      "helix/config.toml".source = config.lib.file.mkOutOfStoreSymlink ./config.toml;
-      "helix/languages.toml".source = config.lib.file.mkOutOfStoreSymlink ./languages.toml;
-      "helix/themes/base16_custom.toml".source = config.lib.file.mkOutOfStoreSymlink ./theme.toml;
-      "helix/init.scm".source = config.lib.file.mkOutOfStoreSymlink ./init.scm;
-      "helix/helix.scm".source = config.lib.file.mkOutOfStoreSymlink ./helix.scm;
-      "efm-langserver/config.yaml".source = config.lib.file.mkOutOfStoreSymlink ./efm-langserver.yaml;
+      "helix/config.toml".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/helix/config.toml";
+      "helix/languages.toml".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/helix/languages.toml";
+      "helix/themes/base16_custom.toml".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/helix/theme.toml";
+      "helix/init.scm".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/helix/init.scm";
+      "helix/helix.scm".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/helix/helix.scm";
+      "efm-langserver/config.yaml".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/helix/efm-langserver.yaml";
     };
     home.file = {
       ".local/share/steel/cogs".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/helix/cogs";

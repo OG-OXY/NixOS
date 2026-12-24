@@ -11,7 +11,7 @@
     tmpDir = "/home/ty/HDD/Games/armaR/tmp";
     archiveDir = "/home/ty/HDD/Games/armaR/archive";
 
-    arserverPre = pkgs.writeShellScript "arserver-pre" ''
+    armaRServerPreExec = pkgs.writeShellScript "arserver-pre" ''
       set -euo pipefail
       instance="''${1:-}"
       if [ -z "$instance" ]; then
@@ -24,10 +24,10 @@
         exit 1
       fi
       mkdir -p "${srvDir}" "${armaRDir}" "${addonsDir}" "${tmpDir}" "${archiveDir}"
-      /run/current-system/sw/bin/arsync-sync "$cfg" "${addonsDir}" "${archiveDir}" 0
+      /run/current-system/sw/bin/arsync-py "$cfg" "${addonsDir}" "${archiveDir}" 0
     '';
 
-    armaServerShim = pkgs.writeShellScriptBin "ArmaReforgerServer" ''
+    armaRServerShim = pkgs.writeShellScriptBin "ArmaReforgerServer" ''
       set -euo pipefail
       bin="${srvDir}/ArmaReforgerServer"
       if [ ! -x "$bin" ]; then
@@ -45,7 +45,7 @@
   {
     environment.systemPackages = [
       arsync-py
-      armaServerShim
+      armaRServerShim
     ];
 
     systemd.services."arserver@" = {
@@ -57,7 +57,7 @@
         User = "ty";
         Group = "users";
         WorkingDirectory = srvDir;
-        ExecStartPre = "${arserverPre} %i";
+        ExecStartPre = "${armaRServerPreExec} %i";
         ExecStart = "/run/current-system/sw/bin/steam-run ${srvDir}/ArmaReforgerServer -config ${cfgDir}/%i.json -profile ${armaRDir} -addonDownloadDir ${armaRDir} -addonsDir ${addonsDir} -addonTempDir ${tmpDir} -maxFPS 60 -nothrow";
         Restart = "on-failure";
         RestartSec = "10s";

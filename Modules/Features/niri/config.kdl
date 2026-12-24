@@ -95,27 +95,52 @@ animations {
     slowdown 1.0
 }
 
+// Main Zen browser windows -> 100% column width
+window-rule {
+    match app-id=r#"^zen-beta$"# title=r#" — Zen Browser$"#
+    open-maximized true
+}
+
+// Doom Emacs, Vesktop, Ghostty -> 100% column width
+window-rule {
+    match app-id=r#"^(emacs|vesktop|com\.mitchellh\.ghostty)$"#
+    open-maximized true
+}
+
+// Main Steam client ONLY -> 100% column width
+window-rule {
+    match app-id=r#"^steam$"# title=r#"^Steam$"#
+    open-maximized true
+}
+
+// Keep Vimium C bugfix rule isolated
+window-rule {
+    match app-id="zen-beta" title="Extension:.*Vimium C"
+    open-floating true
+}
+
+// Keep Tor Browser floating (letterboxing intact)
+window-rule {
+    match app-id=r#"^Tor Browser$"#
+    open-floating true
+}
+
+// Blank splash/transient popups (your existing rule)
 window-rule {
     match app-id="^$" title="^$"
     open-floating true
     geometry-corner-radius 0
     clip-to-geometry true
     background-effect {
-      blur true
-      xray false
+        blur true
+        xray false
     }
 }
 
+// Games -> unscaled geometry
 window-rule {
-    // Match games running via Steam or Wine/Proton
-    match app-id=r#"^steam_app_.*"#
-    // Forces the window to receive unscaled geometry directly
+    match app-id=r#"^(steam_app_.*|gamescope|lutris|heroic|wine)$"#
     default-column-width { }
-}
-
-window-rule {
-    match app-id="zen-beta" title="Extension:.*Vimium C"
-    open-floating true
 }
 
 recent-windows {

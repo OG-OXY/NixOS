@@ -14,8 +14,10 @@
         VISUAL = "hx";
       };
       activation = {
-        deprecatedNix = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-          rm -rf $HOME/.nix-profile $HOME/.steampath
+        deprecatedNix = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+          # ${pkgs.coreutils}/bin/chmod -R u+w $HOME/.nix-defexpr 2>/dev/null || true
+          # ${pkgs.coreutils}/bin/chmod -R u+w $HOME/.nix-profile 2>/dev/null || true
+          rm -rf $HOME/.local/state/nix $HOME/.nix-profile $HOME/.nix-defexpr $HOME/.steampath
         '';
         garbageCollect = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
           ${pkgs.findutils}/bin/find "$HOME" \
