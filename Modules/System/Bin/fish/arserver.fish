@@ -24,7 +24,7 @@ end
 
 set -l cfg_name (string replace -r '\.json$' '' -- "$cfg_arg")
 if test -z "$cfg_name"
-    set cfg_name LRML
+    set cfg_name FF_Everon
 end
 
 set -l cfg_path "$config_dir/$cfg_name.json"

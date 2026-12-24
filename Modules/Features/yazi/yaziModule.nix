@@ -160,6 +160,30 @@
       on   = [ "c", "h" ]
       run  = "plugin chmod"
       desc = "Chmod selected files"
+      [[mgr.prepend_keymap]]
+      on   = [ "g", "t" ]
+      run  = "cd ~/.local/share/Trash/files"
+      desc = "Go to Trash"
+      [[mgr.prepend_keymap]]
+      on   = [ "g", "l" ]
+      run  = "cd ~/.local"
+      desc = "Go to ~/.local"
+      [[mgr.prepend_keymap]]
+      on   = [ "g", "b" ]
+      run  = "cd ~/.local/bin"
+      desc = "Go to ~/.local/bin"
+      [[mgr.prepend_keymap]]
+      on   = [ "g", "s" ]
+      run  = "cd ~/.local/share"
+      desc = "Go to ~/.local/share"
+      [[mgr.prepend_keymap]]
+      on   = [ "g", "t" ]
+      run  = "cd ~/.local/state"
+      desc = "Go to ~/.local/state"
+      [[mgr.prepend_keymap]]
+      on   = [ "g", "r" ]
+      run  = "cd /run/current-system/sw"
+      desc = "Go to /run/current-system/sw"
     '';
 
     # Merged theme configuration with all signs defined
