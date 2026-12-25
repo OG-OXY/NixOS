@@ -1,4 +1,3 @@
 [dzlinux]
 src.github = "dawiisss/DzLinux"
-fetch.github = "dawiisss/DzLinux"
-fetch.github_release_file_regex = ".*\\.AppImage$"
+fetch.url = "https://github.com/dawiisss/DzLinux/releases/download/$ver/DzLinux-$ver.AppImage"
