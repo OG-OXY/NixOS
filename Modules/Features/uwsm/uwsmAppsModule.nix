@@ -27,7 +27,7 @@
           description = "Slice selector or shorthand (a, b, s, c, games, disposable, core, or *.slice).";
         };
         unitType = lib.mkOption {
-          type = lib.types.enum [ "scope" "service" ];
+          type = lib.types.nullOr (lib.types.enum [ "scope" "service" ]);
           default = "scope";
         };
         unit = lib.mkOption {
@@ -43,8 +43,8 @@
           default = null;
         };
         silence = lib.mkOption {
-          type = lib.types.enum [ "out" "err" "both" ];
-          default = "both";
+          type = lib.types.nullOr (lib.types.enum [ "out" "err" "both" ]);
+          default = null;
         };
         terminal = lib.mkOption {
           type = lib.types.bool;
@@ -70,12 +70,12 @@
         descVal = if app.desc != null then app.desc else name;
         unitArgs =
           if app.unit != null then [ "-u" app.unit ]
-          else if app.unitType == "scope" then [ "-u" "${name}.scope" ]
           else [ ];
+        unitTypeArgs = lib.optionals (app.unitType != null) [ "-t" app.unitType ];
         propArgs = lib.concatMap (p: [ "-p" p ]) app.props;
         termArgs = lib.optional app.terminal "-T";
         appNameVal = if app.appName != null then app.appName else name;
-        cmdArgs =
+        silenceArgs = lib.optionals (app.silence != null) [ "-S" app.silence ];        cmdArgs =
         if builtins.isList app.cmd
           then app.cmd
           else lib.filter (s: s != "") (lib.splitString " " app.cmd);
@@ -83,11 +83,10 @@
       [
         "app"
         "-s" sliceVal
-        "-t" app.unitType
+      ] ++ unitTypeArgs ++ [
         "-a" appNameVal
         "-d" descVal
-        "-S" app.silence
-      ] ++ unitArgs ++ propArgs ++ termArgs ++ [ "--" ] ++ cmdArgs;
+      ] ++ silenceArgs ++ unitArgs ++ propArgs ++ termArgs ++ [ "--" ] ++ cmdArgs;
 
     # Map app names -> shell-escaped uwsm command strings
     launchCommands = lib.mapAttrs (name: app:
@@ -104,13 +103,22 @@
 
     uwsmApps = pkgs.writeShellScriptBin "uwsmapp" ''
       set -euo pipefail
+      silence_args=()
+      if [ "''${1:-}" = "-S" ]; then
+        silence_args=(-S "''${2:?missing -S value}")
+        shift 2
+      fi
       if [ "$#" -eq 0 ]; then
-        exec uwsm app -S both -- "$@"
+        exec uwsm app "''${silence_args[@]}" --
       fi
       case "$1" in
       ${dispatchCases}
+        app)
+          shift
+          exec uwsm app "$@"
+          ;;
         *)
-          exec uwsm app -S both "$@"
+          exec uwsm app "''${silence_args[@]}" "$@"
           ;;
       esac
     '';
