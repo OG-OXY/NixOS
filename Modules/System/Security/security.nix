@@ -7,16 +7,6 @@
     security = {
       polkit.enable = true;
       rtkit.enable = true;
-      doas = {
-        enable = true;
-        extraRules = [
-          {
-            users = [ "ty" ];
-            noPass = true;
-            keepEnv = true;
-          }
-        ];
-      };
       sudo = {
         enable = true;
         extraRules = [
@@ -31,11 +21,19 @@
           }
         ];
       };
-      pam.services = {
-        login = {
+      pam = {
+        services.login = {
           enableKwallet = false;
           enableGnomeKeyring = true;
         };
+        loginLimits = [
+          {
+            domain = "*";
+            type = "-";
+            item = "memlock";
+            value = "unlimited";            
+          }
+        ];
       };
     };
   };

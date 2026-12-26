@@ -23,7 +23,7 @@
           hl = "hx";
           su = "sudo -i";
           ls = "ls -a";
-          yy = "doas yazi";
+          yy = "sudo yazi";
           cds = "cd ~/NixOS";
           cdd = "cd ~/Documents";
           cdn = "cd ~/Documents/ORG";
@@ -51,8 +51,8 @@
           nrvm = "nh os vm-build .";
           vm = "./result/bin/run-nixos-vm";
           nrb = "nh os build .";
-          nc = "doas nh clean all";
-          nck = "doas nh clean all --keep 5";
+          nc = "sudo nh clean all";
+          nck = "sudo nh clean all --keep 5";
           nb = "nix-backup";
           nub = "nix-upgrade-backup";
           dfr = "df -h /"; # Storage Analysis on /;
@@ -67,8 +67,8 @@
           et = "${pkgs.emacs-pgtk}/bin/emacsclient -s emacs -t";
           dc = "${pkgs.emacs-pgtk}/bin/emacsclient -s doom -c -a 'doom-emacs'";
           ec = "${pkgs.emacs-pgtk}/bin/emacsclient -s emacs -c -a 'emacs'";
-          ts = "doas tailscale up";
-          btc = "doas bluetoothctl connect 2135F7942E26";
+          ts = "sudo tailscale up";
+          btc = "sudo bluetoothctl connect 2135F7942E26";
           keychron = "nix run nixpkgs#chromium";
         };
         show_banner = "false";

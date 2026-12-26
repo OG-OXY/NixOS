@@ -61,10 +61,10 @@
 
             if systemctl is-active --quiet $unit
               echo "Stopping $unit..."
-              doas systemctl stop $flags $unit
+              sudo systemctl stop $flags $unit
             else
               echo "Starting $unit..."
-              doas systemctl start $flags $unit
+              sudo systemctl start $flags $unit
             end
           '';
         };
@@ -74,8 +74,8 @@
         hl = "hx";
         su = "sudo -i";
         ls = "ls -a";
-        yy = "doas yazi";
-        bt = "doas btop";
+        yy = "sudo yazi";
+        bt = "sudo btop";
         cds = "cd ~/NixOS";
         cdd = "cd ~/Documents";
         cdn = "cd ~/Documents/ORG";
@@ -112,8 +112,8 @@
         nrvm = "nh os vm-build .";
         vm = "./result/bin/run-nixos-vm";
         nrb = "nh os build .";
-        nc = "doas nh clean all";
-        nck = "doas nh clean all --keep 5";
+        nc = "sudo nh clean all";
+        nck = "sudo nh clean all --keep 5";
         nb = "nix-backup";
         nub = "nix-upgrade-backup";
         dfr = "df -h /"; # Storage Analysis on /;
@@ -129,8 +129,8 @@
         et = "${pkgs.emacs-pgtk}/bin/emacsclient -s emacs -t";
         dc = "${pkgs.emacs-pgtk}/bin/emacsclient -s doom -c -a ''";
         ec = "${pkgs.emacs-pgtk}/bin/emacsclient -s emacs -c -a ''";
-        ts = "doas tailscale up";
-        btc = "doas bluetoothctl connect 21:35:F7:94:2E:26";
+        ts = "sudo tailscale up";
+        btc = "sudo bluetoothctl connect 21:35:F7:94:2E:26";
         keychron = "nix run nixpkgs#chromium";
         gamma-mo2 = "cd '/home/ty/Games/GAMMA'; and env WINEPREFIX='/home/ty/.local/share/Steam/steamapps/compatdata/2971831619/pfx' umu-run '/home/ty/Games/GAMMA/ModOrganizer.exe'";
         steamrun = "gamescope --backend wayland -w 1280 -h 720 -W 1920 -H 1080 -r 240 -f -e --force-grab-cursor -- steam";
