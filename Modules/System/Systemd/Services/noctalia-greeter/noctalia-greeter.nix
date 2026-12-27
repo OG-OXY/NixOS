@@ -10,7 +10,7 @@
         settings = {
           monitor = "ASUSTek COMPUTER INC ROG PG258Q #ASP9OUVfHcfd"; 
           appearance = {
-            wallpaper = "/home/ty/NixOS/Config/Theme/Wpapers/gruvbox-rainbow-nix.png";
+            wallpaper = "/home/ty/.local/share/Wpapers/gruvbox-rainbow-nix.png";
             blur = true;
           };
         };

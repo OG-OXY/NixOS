@@ -30,15 +30,6 @@
       Gsr = pkgs.gpu-screen-recorder.overrideAttrs (oldAttrs: {
         buildInputs = [ pkgs.ffmpeg_6 ] ++ (builtins.filter (p: pkgs.lib.getName p != "ffmpeg") (oldAttrs.buildInputs or []));
       });
-      Llama = pkgs.llama-cpp-cuda.overrideAttrs (oldAttrs: {
-        cmakeFlags = (oldAttrs.cmakeFlags or []) ++ [
-          "-DGGML_CUDA=ON"
-          "-DGGML_NATIVE=ON"
-          "-DCMAKE_CUDA_ARCHITECTURES=61"
-          "-DGGML_CUDA_FORCE_MMQ=ON"
-          "-DGGML_CUDA_FA_ALL_QUANTS=ON"
-        ];
-      });
     in
     [
       # ============================================================================
@@ -173,6 +164,7 @@
       # ============================================================================
       # 7. AUDIO, NETWORK & HARDWARE MONITORING
       # ============================================================================
+      pkgs.pipewire.jack
       pkgs.easyeffects
       pkgs.helvum
       pkgs.pulseaudio-ctl
@@ -205,7 +197,7 @@
       # ============================================================================
       # 8. DEVELOPMENT TOOLCHAIN & ENVIRONMENT BOOTSTRAPPING
       # ============================================================================
-      pkgs.devenv
+      # pkgs.devenv
       pkgs.jujutsu
       pkgs.git
       pkgs.gh
@@ -228,7 +220,6 @@
       pkgs.rubyPackages.launchy
       pkgs.rubyPackages.addressable
       pkgs.rubyPackages.ruby2_keywords
-      Llama
     
       # ============================================================================
       # 9. CLI's, MANIPULATION & HELPER UTILITIES
@@ -283,12 +274,13 @@
       # pkgs.hyprshot
       # pkgs.hyprpicker
       # pkgs.hyprpaper
-    ]
-    ++ [
+    ] ++
+    [
       # ============================================================================
       # ACTIVE FLAKE INPUTS & HARDWARE ACCELERATION TOOLCHAINS
       # ============================================================================
       inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
+      inputs.devenv.packages.${pkgs.stdenv.hostPlatform.system}.default
       inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.default
       inputs.nix-citizen.packages.${pkgs.stdenv.hostPlatform.system}.rsi-launcher
       Cuda.cuda_nvcc

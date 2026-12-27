@@ -1,4 +1,5 @@
 {
+  inputs,
   ...
 }:
 {
@@ -16,15 +17,15 @@
       systemPackages = [
         (pkgs.runCommand "saturn-cursor" {} ''
           mkdir -p $out/share/icons
-          cp -r ${../../../Config/Theme/Cursors/Saturn} $out/share/icons/Saturn
+          cp -r "${inputs.cursors}/Saturn" $out/share/icons/Saturn
         '')
         (pkgs.runCommand "dj-fox-c-cursor" {} ''
           mkdir -p $out/share/icons
-          cp -r ${../../../Config/Theme/Cursors/DJ-Fox-C} $out/share/icons/DJ-Fox-C
+          cp -r "${inputs.cursors}/DJ-FOX-C" $out/share/icons/DJ-Fox-C
         '')
         (pkgs.runCommand "fire-arrow-cursor" {} ''
           mkdir -p $out/share/icons
-          cp -r ${../../../Config/Theme/Cursors/Fire-Arrow} $out/share/icons/Fire-Arrow
+          cp -r "${inputs.cursors}/Fire-Arrow" $out/share/icons/Fire-Arrow
         '')
       ];
       pathsToLink = [ "/share/icons" ];

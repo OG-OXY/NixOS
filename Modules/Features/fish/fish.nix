@@ -173,6 +173,7 @@
       ];
     };
 
+    # Test just setting the source to the parent Dir of the file so it symlinks everything in one line.
     xdg.configFile = {
       "fish/completions/arserver.fish".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/fish/completions/arserver.fish";
       "fish/completions/arsync.fish".source = config.lib.file.mkOutOfStoreSymlink "/home/ty/NixOS/Modules/Features/fish/completions/arsync.fish";

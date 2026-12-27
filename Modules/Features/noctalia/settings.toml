@@ -40,7 +40,7 @@ order = [ "default" ]
     capsule_foreground = "#00DBE0"
     capsule_opacity = 0.7999999523162842
     capsule_padding = 6.0
-    capsule_radius = 2.0
+    capsule_radius = 2
     capsule_thickness = 0.7599999904632568
     center = [ "workspaces" ]
     compositor_blur = true
@@ -796,7 +796,7 @@ umbriel_overview_type_to_launch_enabled = false
         action = "lock_and_suspend"
         command = ""
         countdown_seconds = 0.0
-        enabled = true
+        enabled = false
         glyph = ""
         label = ""
         lockscreen_shortcut = ""
@@ -887,7 +887,7 @@ custom_palette = ""
 mode = "dark"
 pure_black_dark = false
 shell_mode = "dark"
-source = "builtin"
+source = "wallpaper"
 sync_color_scheme = true
 terminal_colors = "palette"
 wallpaper_scheme = "m3-content"
@@ -899,7 +899,7 @@ wallpaper_scheme = "m3-content"
     enable_community_templates = true
 
 [wallpaper]
-directory = "/home/ty/NixOS/Master/Config/Theme/Wpapers"
+directory = "/home/ty/.local/share/Wpapers"
 directory_dark = ""
 directory_light = ""
 edge_smoothness = 0.30000001192092896
@@ -918,6 +918,24 @@ transition_on_startup = false
     order = "random"
     pause_on_fullscreen = false
     recursive = false
+
+    [wallpaper.default]
+    path = "/home/ty/.local/share/Wpapers/gruvbox-rainbow-nix.png"
+
+    [wallpaper.last]
+    path = "/home/ty/.local/share/Wpapers/gruvbox-rainbow-nix.png"
+
+    [wallpaper.monitors.DP-6]
+    path = "/home/ty/.local/share/Wpapers/gruvbox-rainbow-nix.png"
+
+    [wallpaper.monitors.HDMI-A-2]
+    path = "/home/ty/.local/share/Wpapers/gruvbox-rainbow-nix.png"
+
+    [[wallpaper.favorite]]
+    builtin_palette = "Noctalia"
+    palette_source = "builtin"
+    path = "/home/ty/.local/share/Wpapers/gruvbox-rainbow-nix.png"
+    theme_mode = "dark"
 
 [weather]
 effects = true

@@ -18,13 +18,21 @@
           api_key = "os.environ/${keyVar}";
         };
       }) geminiKeys;
+    python314-fixed = pkgs.python314.override {
+      packageOverrides = pyfinal: pyprev: {
+        opentelemetry-instrumentation-fastapi =
+          pyprev.opentelemetry-instrumentation-fastapi.overridePythonAttrs (old: {
+            doCheck = false;
+          });
+      };
+    };
   in  
   {
     services.litellm = {
       enable = true;
       host = "127.0.0.1"; # Keep it bound locally on loopback
       port = 4000;         # Standard proxy listening port
-      package = pkgs.litellm;
+      package = python314-fixed.pkgs.litellm;
       settings = {
         litellm_settings = {
           detailed_debug = true;
