@@ -11,7 +11,7 @@
         extraDefCfg = "concurrent-tap-hold yes";
         config = ''
           (defsrc
-            pause rctl u i o j k l m , . q w e r t a s d f g z x c v b)
+            f21 rctl u i o j k l m , . q w e r t a s d f g z x c v b)
 
           (defalias
             num   (layer-toggle numpad)
