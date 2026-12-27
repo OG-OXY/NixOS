@@ -97,13 +97,13 @@ animations {
 
 // Main Zen browser windows -> 100% column width
 window-rule {
-    match app-id=r#"^zen-beta$"# title=r#" — Zen Browser$"#
+    match app-id=r#"^zen-beta$"# title=r#"Zen Browser$"#
     open-maximized true
 }
 
-// Doom Emacs, Vesktop, Ghostty -> 100% column width
+// Ghostty, Doom, Vesktop -> 100% column width
 window-rule {
-    match app-id=r#"^(emacs|vesktop|com\.mitchellh\.ghostty)$"#
+    match app-id=r#"^(com\.mitchellh\.ghostty|emacs|vesktop)$"#
     open-maximized true
 }
 
@@ -125,6 +125,12 @@ window-rule {
     open-floating true
 }
 
+// Main Lutris Client
+window-rule {
+    match app-id="lutris" title="^Lutris$"
+    open-maximized true
+}
+
 // Blank splash/transient popups (your existing rule)
 window-rule {
     match app-id="^$" title="^$"
@@ -141,6 +147,7 @@ window-rule {
 window-rule {
     match app-id=r#"^(steam_app_.*|gamescope|lutris|heroic|wine)$"#
     default-column-width { }
+    open-maximized true
 }
 
 recent-windows {
