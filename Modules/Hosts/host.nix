@@ -62,8 +62,8 @@
             inputs.doom.homeModule
           ] ++ builtins.attrValues self.homeModules;
           users = {
-            root = import ../../Homes/root.nix;
-            ty = import ../../Homes/ty.nix;
+            root = import ../../root.nix;
+            ty = import ../../ty.nix;
           };
           extraSpecialArgs = {inherit inputs self;};
         };
