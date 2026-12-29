@@ -1,9 +1,9 @@
 // ~/.config/niri/config.kdl
 spawn-at-startup "uwsm" "finalize"
-spawn-at-startup "uwsmapp" "herdr"
-spawn-at-startup "uwsmapp" "zen"
-spawn-at-startup "uwsmapp" "doom"
-spawn-at-startup "uwsmapp" "vesktop"
+spawn-at-startup "ghostty" "-e" "herdr"
+spawn-at-startup "zen-beta"
+spawn-at-startup "doom-emacs"
+spawn-at-startup "vesktop"
 
 // Keeps games at native 1:1 pixel grid
 xwayland-satellite {
@@ -145,7 +145,7 @@ window-rule {
 
 // Games -> unscaled geometry
 window-rule {
-    match app-id=r#"^(steam_app_.*|gamescope|lutris|heroic|wine)$"#
+    match app-id=r#"^(steam_app_*|gamescope|lutris|heroic|wine)$"#
     default-column-width { }
     open-maximized true
 }

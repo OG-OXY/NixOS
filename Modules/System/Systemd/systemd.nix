@@ -21,33 +21,33 @@
         NetworkManager-wait-online.enable = true;
       };
       user = {
-        slices = {
-          disposable = {
-            description = "Disposable apps (Zen Browser, Vesktop) killed first";
-            sliceConfig = {
-              ManagedOOMMemoryPressure = "kill";
-              ManagedOOMMemoryPressureLimit = "50%";
-              MemoryHigh = "6G";
-              MemoryMax = "8G";
-            };
-          };
-          core = {
-            description = "Protected terminal and herdr multiplexer";
-            sliceConfig = {
-              MemoryMin = "512M";
-              MemoryLow = "1G";
-              CPUWeight = 150;
-            };
-          };
-          games = {
-            description = "High-priority protected gaming slice";
-            sliceConfig = {
-              MemoryLow = "4G";
-              CPUWeight = 200;
-              IOWeight = 200;
-            };
-          };
-        };
+        # slices = {
+        #   disposable = {
+        #     description = "Disposable apps (Zen Browser, Vesktop) killed first";
+        #     sliceConfig = {
+        #       ManagedOOMMemoryPressure = "kill";
+        #       ManagedOOMMemoryPressureLimit = "50%";
+        #       MemoryHigh = "6G";
+        #       MemoryMax = "8G";
+        #     };
+        #   };
+        #   core = {
+        #     description = "Protected terminal and herdr multiplexer";
+        #     sliceConfig = {
+        #       MemoryMin = "512M";
+        #       MemoryLow = "1G";
+        #       CPUWeight = 150;
+        #     };
+        #   };
+        #   games = {
+        #     description = "High-priority protected gaming slice";
+        #     sliceConfig = {
+        #       MemoryLow = "4G";
+        #       CPUWeight = 200;
+        #       IOWeight = 200;
+        #     };
+        #   };
+        # };
         services = {
           # Injects SOPS Keys Into Environment On Boot.
           sops-import = {

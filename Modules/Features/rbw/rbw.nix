@@ -1,4 +1,5 @@
 {
+  inputs,
   ...
 }:
 {
@@ -6,6 +7,7 @@
   {
     programs.rbw = {
       enable = true;
+      package = inputs.rbw.packages.${pkgs.stdenv.hostPlatform.system}.default;
       settings = {
         email = "ogoxy.yt@gmail.com";
         pinentry = pkgs.pinentry-qt;

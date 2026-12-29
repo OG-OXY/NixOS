@@ -15,17 +15,17 @@
           {
             key = "d";
             desc = "Run";
-            cmd = "uwsmapp warpd  --normal";
+            cmd = "warpd  --normal";
           }
           {
             key = "h";
             desc = "Hint";
-            cmd = "uwsmapp warpd --hint";
+            cmd = "warpd --hint";
           }
           {
             key = "q";
             desc = "Quadrant";
-            cmd = "uwsmapp warpd --grid";
+            cmd = "warpd --grid";
           }
         ];
         apps = [
@@ -37,57 +37,62 @@
           {
             key = "h";
             desc = "Herdr";
-            cmd = "uwsmapp herdr";
+            cmd = "ghostty -e herdr";
           }
           {
             key = "g";
             desc = "Ghostty";
-            cmd = "uwsmapp ghostty";
+            cmd = "ghostty";
           }
           {
             key = "z";
             desc = "Zen";
-            cmd = "uwsmapp zen";
+            cmd = "zen-beta";
           }
           {
             key = "d";
             desc = "Doom";
-            cmd = "uwsmapp doom";
+            cmd = "doom-emacs";
           }
           {
             key = "e";
             desc = "Emacs";
-            cmd = "uwsmapp emacs";
+            cmd = "emacs --init-directory=/home/ty/NixOS/Modules/Features/emacs/emacs.d --debug-init";
           }
           {
             key = "s";
             desc = "Steam";
-            cmd = "uwsmapp steam";
+            cmd = "steam";
           }
           {
             key = "u";
             desc = "Lutris";
-            cmd = "uwsmapp lutris";
+            cmd = "lutris";
           }
           {
             key = "v";
             desc = "Vesktop";
-            cmd = "uwsmapp vesktop";
+            cmd = "vesktop";
           }
           {
             key = "o";
             desc = "OBS";
-            cmd = "uwsmapp obs";
+            cmd = "obs";
           }
           {
             key = "x";
             desc = "EasyEffects";
-            cmd = "uwsmapp easyeffects";
+            cmd = "easyeffects";
+          }
+          {
+            key = "r";
+            desc = "Rbw";
+            cmd = "ghostty -e rbw tui";
           }
           {
             key = "b";
             desc = "Bitwarden";
-            cmd = "uwsmapp bitwarden";
+            cmd = "bitwarden";
           }
         ];
       };

@@ -30,13 +30,19 @@
       Gsr = pkgs.gpu-screen-recorder.overrideAttrs (oldAttrs: {
         buildInputs = [ pkgs.ffmpeg_6 ] ++ (builtins.filter (p: pkgs.lib.getName p != "ffmpeg") (oldAttrs.buildInputs or []));
       });
+      rbw = inputs.rbw.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      # Rbw = pkgs.rustPlatform.buildRustPackage {
+      #   pname = "rbw";
+      #   version = "master";
+      #   src = inputs.rbw;
+      #   cargoLock.lockFile = "${inputs.rbw}/Cargo.lock";
+      # };
     in
     [
       # ============================================================================
       # 1. CORE SYSTEM, DISPLAY & DESKTOP SUITE
       # ============================================================================
       pkgs.xwayland-satellite
-      pkgs.noctalia
       pkgs.polkit_gnome
       pkgs.pinentry-qt
       pkgs.libnotify
@@ -71,10 +77,12 @@
       # ============================================================================
       # 3. INTERACTIVE SHELL & TERMINAL UTIL'S & UI'S
       # ============================================================================
+      pkgs.noctalia
       pkgs.ghostty
       pkgs.yazi
       pkgs.starship
       pkgs.atuin
+      rbw
       pkgs.fastfetch
       pkgs.ttyd
       pkgs.waypipe
@@ -86,6 +94,7 @@
       pkgs.dua
       pkgs.tree
       pkgs.lolcat
+      pkgs.electron
       
       # ============================================================================
       # 4. GUI APPLICATIONS
@@ -241,8 +250,8 @@
       pkgs.cliphist
       pkgs.wtype
       pkgs.pandoc
-      pkgs.rofi-rbw-wayland
-      pkgs.rbw
+      # pkgs.rofi-rbw-wayland
+      # pkgs.rbw
       pkgs.w3m
       pkgs.curl
       pkgs.wget
