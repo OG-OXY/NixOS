@@ -250,8 +250,6 @@
       pkgs.cliphist
       pkgs.wtype
       pkgs.pandoc
-      # pkgs.rofi-rbw-wayland
-      # pkgs.rbw
       pkgs.w3m
       pkgs.curl
       pkgs.wget
@@ -266,6 +264,10 @@
       # ============================================================================
       # DISABLED PACKAGES (ORGANIZED BY SUBCATEGORY)
       # ============================================================================
+      # For Rofi, Fuzzel, Etc.
+      # pkgs.rofi-rbw-wayland
+      # Bitwarden Cli (replaced with upgraded rust fork with TUI builtin)
+      # pkgs.rbw
       # For Manually Editing Subtitle .srt Files with Python Scripts
       # pkgs.python3Packages.srt
       # pkgs.sway

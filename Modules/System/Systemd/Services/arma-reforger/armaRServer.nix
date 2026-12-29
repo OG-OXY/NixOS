@@ -2,7 +2,7 @@
   ...
 }:
 {
-  flake.nixosModules.arma-reforger-server = { pkgs, ... }:
+  flake.nixosModules.armaRServer = { pkgs, ... }:
   let
     srvDir = "/home/ty/HDD/Games/armaR/server";
     cfgDir = "/home/ty/.local/share/armaR/configs";
