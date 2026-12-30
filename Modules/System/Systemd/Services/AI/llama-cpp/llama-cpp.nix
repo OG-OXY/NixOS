@@ -45,7 +45,7 @@
         GGML_CUDA_DISABLE_GRAPHS = "1";
       };
       serviceConfig = {
-        EnvironmentFile = "/run/secrets/rendered/secrets.env";
+        EnvironmentFile = "/run/secrets/rendered/SECRETS.env";
       };
     };
     environment.systemPackages = [ Llama ];
