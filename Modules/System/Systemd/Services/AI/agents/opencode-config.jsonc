@@ -11,16 +11,8 @@
         }
       },
       "models": {
-        "llama3.1-instruct:8B": {
-          "name": "Llama 3.1 Instruct 8B (Llama-CPP)",
-          "tool_call": true
-        },
-        "qwen3.5-instruct:27B": {
-          "name": "Qwen 3.5 Instruct 27B (Llama-CPP)",
-          "tool_call": true
-        },
         "gemini-flash": {
-          "name": "Gemini 1.5 Flash (via Proxy)",
+          "name": "Gemini 1.5 Flash (Litellm)",
           "tool_call": true
         }
       }
@@ -35,16 +27,12 @@
         }
       },
       "models": {
-        "llama3.3-instruct:8B": {
-          "name": "Llama 3.3 Instruct 8B (Llama-CPP)",
-          "tool_call": true
-        },
-        "qwen3.5-instruct:9B": {
+        "Qwen3.5-Instruct:9B": {
           "name": "Qwen 3.5 Instruct 9B (Llama-CPP)",
           "tool_call": true
         },
-        "qwen3.5-instruct:27B": {
-          "name": "Qwen 3.5 Instruct 27B (Llama-CPP)",
+        "Qwen3.5-Instruct Abliterated:9B": {
+          "name": "Qwen 3.5 Instruct Abliterated 9B (Llama-CPP)",
           "tool_call": true
         }
       }
@@ -55,12 +43,7 @@
       "options": {
         "baseURL": "http://127.0.0.1:11434/v1"
       },
-      "models": {
-        "qwen3.5-coder:27B": {
-          "name": "Qwen 3.5 Coder 27B Instruct (Ollama)",
-          "tool_call": true
-        }
-      }
+      "models": {}
     }
   },
   "permission": {
