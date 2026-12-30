@@ -59,11 +59,11 @@
               Type = "oneshot";
               RemainAfterExit = true;
               ExecStart = pkgs.writeShellScript "sops-import-script" ''
-                if [ -f /run/secrets/rendered/secrets.env ]; then
+                if [ -f /run/secrets/rendered/SECRETS.env ]; then
                   set -a
-                  source /run/secrets/rendered/secrets.env
+                  source /run/secrets/rendered/SECRETS.env
                   set +a
-                  ${pkgs.systemd}/bin/systemctl --user import-environment $(${pkgs.coreutils}/bin/cut -d= -f1 /run/secrets/rendered/secrets.env)
+                  ${pkgs.systemd}/bin/systemctl --user import-environment $(${pkgs.coreutils}/bin/cut -d= -f1 /run/secrets/rendered/SECRETS.env)
                   ${pkgs.dbus}/bin/dbus-update-activation-environment --systemd --all
                 fi
               '';

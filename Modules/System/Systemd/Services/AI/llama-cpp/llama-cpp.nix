@@ -31,7 +31,7 @@
         temp = 0.6;
         repeat-penalty = 1.00;
         reasoning = "off";
-        log-verbosity = 4;
+        log-verbosity = 5;
         # verbose = true; # Sets Verbosity To Infinity.
         # log-format = "text";
         # ctx-size = 12288;

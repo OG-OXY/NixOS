@@ -68,6 +68,16 @@
           group = "users";
           mode = "0400";
         };
+        "WIFI_SSID" = {
+          owner = "root";
+          group = "root";
+          mode = "0400";
+        };
+        "WIFI_BSSID" = {
+          owner = "root";
+          group = "root";
+          mode = "0400";
+        };
         "WIFI_PSK" = {
           owner = "root";
           group = "root";
@@ -75,7 +85,7 @@
         };
       };
       templates = {
-        "secrets.env" = {
+        "SECRETS.env" = {
           owner = "ty";
           group = "users";
           mode = "0400";
@@ -93,11 +103,13 @@
             GOOGLE_GENERATIVE_AI_API_KEY=${config.sops.placeholder.GOOGLE_GENERATIVE_AI_API_KEY}
           '';
         };
-        "WIFI_PSK.env" = {
+        "WIFI.env" = {
           owner = "root";
           group = "root";
           mode = "0400";
           content = ''
+            WIFI_SSID=${config.sops.placeholder.WIFI_SSID}
+            WIFI_BSSID=${config.sops.placeholder.WIFI_BSSID}
             WIFI_PSK=${config.sops.placeholder.WIFI_PSK}
           '';
         };

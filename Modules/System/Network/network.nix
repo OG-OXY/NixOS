@@ -20,7 +20,7 @@
         };
         dns = "dnsmasq";
         ensureProfiles = {
-          environmentFiles = [ config.sops.templates."WIFI_PSK.env".path ];
+          environmentFiles = [ config.sops.templates."WIFI.env".path ];
           profiles = {
             "Home-WIFI" = {
               connection = {
@@ -29,8 +29,8 @@
                 autoconnect = true;
               };
               wifi = {
-                ssid = "REDACTED";
-                bssid = "REDACTED";
+                ssid = "$WIFI_SSID"; #SOPS secret
+                bssid = "$WIFI_BSSID"; #SOPS secret
                 interface-name = "wlan0";
                 mode = "infrastructure";
                 band = "bg";
