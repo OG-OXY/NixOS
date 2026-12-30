@@ -90,7 +90,6 @@
       pkgs.chafa
       pkgs.glow
       pkgs.tealdeer
-      pkgs.gdu
       pkgs.dua
       pkgs.tree
       pkgs.lolcat

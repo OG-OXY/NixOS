@@ -116,6 +116,7 @@
         nck = "sudo nh clean all --keep 5";
         nb = "nix-backup";
         nub = "nix-upgrade-backup";
+        dua = "dua i";
         dfr = "df -h /"; # Storage Analysis on /;
         dfb = "df -h /boot"; # Storage Analysis on /boot;
         dfrv = "df -h | grep /"; # Verbose Storage Analysis on /;
