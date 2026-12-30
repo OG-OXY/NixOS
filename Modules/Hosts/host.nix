@@ -14,6 +14,7 @@
             allowUnfree = true;
             cudaSupport = true;
             cudaCapabilities = [ "6.1" ];
+            allowUnsupportedSystem = true;
             permittedInsecurePackages = [
               "electron-39.8.10"
               "ventoy-1.1.18"
@@ -21,6 +22,7 @@
             problems.handlers = {
               "gtk+".broken = "ignore";
               nu_plugin_highlight.broken = "warn"; # or "ignore"
+              comfyui.broken = "warn";
             };
           };
           overlays = [
@@ -53,6 +55,7 @@
       inputs.sops.nixosModules.sops
       inputs.rusty-clip.nixosModules.default
       inputs.nix-index-database.nixosModules.default
+      inputs.comfyui.nixosModules.default
       {
         home-manager = {
           useGlobalPkgs = true;

@@ -13,6 +13,7 @@
     emacs-overlay.url = "github:nix-community/emacs-overlay";
     rusty-clip.url = "github:OG-OXY/rusty-clip";
     rbw.url = "github:rylos/rbw";
+    comfyui.url = "github:utensils/comfyui-nix";
     nix-gaming.url = "github:fufexan/nix-gaming";
     nix-citizen.url = "github:LovingMelody/nix-citizen";
     home-manager = {

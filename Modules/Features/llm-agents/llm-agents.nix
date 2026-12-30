@@ -11,6 +11,7 @@
     environment.systemPackages = [
       llm.herdr
       llm.opencode
+      llm.hermes-agent
       llm.claude-code
       llm.pi
       llm.crush
